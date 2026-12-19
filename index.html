@@ -7,7 +7,7 @@
 <meta name="description" content="فهرس الأنبياء: قصة كل نبي من مصادرها، مع حلقات الشيخ نبيل العوضي وفيديو لكل حدث.">
 <meta name="theme-color" content="#070B14">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="app-version" content="1.0.0+20261219-0715">
+<meta name="app-version" content="1.0.0+20261219-0717">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="قصص الأنبياء">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -85,18 +85,33 @@
 <p class="foot-fine" id="pwa-state">بيتحقق من الأوفلاين…</p>
 </footer>
 <script src="assets/app.js"></script>
+
 <script>
 (function(){
-  if(!('serviceWorker' in navigator)) return;
-  var had = !!navigator.serviceWorker.controller, reloading = false;
-  if(had) navigator.serviceWorker.addEventListener('controllerchange', function(){
-    if(reloading) return; reloading = true; location.reload();
-  });
+  if (!('serviceWorker' in navigator)) return;
+  var hadController = !!navigator.serviceWorker.controller;
+  var reloading = false;
+  if (hadController) {
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if (reloading) return;
+      reloading = true;
+      location.reload();
+    });
+  }
   window.addEventListener('load', function(){
-    navigator.serviceWorker.register('sw.js', {scope:'./'}).then(function(reg){
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).then(function(reg){
       reg.update();
-      document.documentElement.setAttribute('data-sw','ok');
-      var b=document.getElementById('pwa-state');
-      if(b){b.textContent='أوفلاين شغال · الإصدار 1.0.0+20261219-0715</script>
+      document.documentElement.setAttribute('data-sw', 'ok');
+      var b = document.getElementById('pwa-state');
+      if (b) { b.textContent = 'أوفلاين شغال · الإصدار 1.0.0+20261219-0717'; b.classList.add('on'); }
+      if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+    }).catch(function(){
+      document.documentElement.setAttribute('data-sw', 'fail');
+      var b = document.getElementById('pwa-state');
+      if (b) b.textContent = 'الأوفلاين مش متسجل على المتصفح ده';
+    });
+  });
+})();
+</script>
 </body>
 </html>

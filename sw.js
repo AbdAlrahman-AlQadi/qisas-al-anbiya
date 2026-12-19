@@ -1,4 +1,4 @@
-const VERSION = '20261219-0715';
+const VERSION = '20261219-0717';
 const CACHE = 'qisas-' + VERSION;
 const SHELL = ['./','./index.html','./adam-full.html','./adam.html','./preview-mobile.html',
   './assets/style.css','./assets/app.js','./data/adam-timeline.json',
