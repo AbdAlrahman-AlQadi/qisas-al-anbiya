@@ -99,7 +99,7 @@
     });
   }
   window.addEventListener('load', function(){
-    navigator.serviceWorker.register('/sw.js', { scope: '/' }).then(function(reg){
+    navigator.serviceWorker.register('sw.js', { scope: './' }).then(function(reg){
       reg.update();
       document.documentElement.setAttribute('data-sw', 'ok');
       var b = document.getElementById('pwa-state');

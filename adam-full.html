@@ -6,13 +6,13 @@
 <title>سيدنا آدم عليه السلام · النسخة الكاملة · قصص الأنبياء</title>
 <meta name="description" content="قصة سيدنا آدم عليه السلام كاملة، غير مختصرة، من القرآن والصحيح وأخبار ابن كثير، مع فيديو لكل حدث.">
 <meta name="theme-color" content="#070B14">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="app-version" content="1.0.0+20261219-0717">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="قصص الأنبياء">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="icon" href="/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -142,7 +142,7 @@
     });
   }
   window.addEventListener('load', function(){
-    navigator.serviceWorker.register('/sw.js', { scope: '/' }).then(function(reg){
+    navigator.serviceWorker.register('sw.js', { scope: './' }).then(function(reg){
       reg.update();
       document.documentElement.setAttribute('data-sw', 'ok');
       var b = document.getElementById('pwa-state');
