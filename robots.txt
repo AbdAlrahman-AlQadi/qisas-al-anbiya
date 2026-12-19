@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qisas-al-anbiya-29m.pages.dev/sitemap.xml
