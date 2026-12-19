@@ -7,7 +7,7 @@
 <meta name="description" content="فهرس الأنبياء: قصة كل نبي من مصادرها، مع حلقات الشيخ نبيل العوضي وفيديو لكل حدث.">
 <meta name="theme-color" content="#070B14">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="app-version" content="1.0.0+20261219-0717">
+<meta name="app-version" content="1.0.0+20261219-0750">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="قصص الأنبياء">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -86,6 +86,14 @@
 </footer>
 <script src="assets/app.js"></script>
 
+
+
+
+
+
+
+
+
 <script>
 (function(){
   if (!('serviceWorker' in navigator)) return;
@@ -103,7 +111,7 @@
       reg.update();
       document.documentElement.setAttribute('data-sw', 'ok');
       var b = document.getElementById('pwa-state');
-      if (b) { b.textContent = 'أوفلاين شغال · الإصدار 1.0.0+20261219-0717'; b.classList.add('on'); }
+      if (b) { b.textContent = 'أوفلاين شغال · الإصدار 1.0.0+20261219-0750'; b.classList.add('on'); }
       if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
     }).catch(function(){
       document.documentElement.setAttribute('data-sw', 'fail');
