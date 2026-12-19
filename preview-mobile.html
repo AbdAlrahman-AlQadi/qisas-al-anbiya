@@ -1,0 +1,17 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>معاينة موبايل</title>
+<style>html,body{margin:0;background:#11151f;display:flex;justify-content:center;align-items:flex-start;padding:18px 0}
+.phone{width:390px;height:844px;border-radius:26px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);background:#070B14}
+iframe{width:390px;height:844px;border:0}</style></head>
+<body><div class="phone"><iframe id="f" src="adam-full.html" scrolling="yes"></iframe></div>
+<script>
+var target = new URLSearchParams(location.search).get('to');
+if (target) {
+  document.getElementById('f').addEventListener('load', function () {
+    var d = this.contentDocument;
+    var el = d.querySelector(target);
+    if (el) this.contentWindow.scrollTo(0, el.getBoundingClientRect().top + this.contentWindow.scrollY - 10);
+  });
+}
+</script>
+</body></html>
