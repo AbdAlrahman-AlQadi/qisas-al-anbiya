@@ -1,75 +1,24 @@
-const VERSION = '20261219-0750';
-const CACHE = 'qisas-' + VERSION;
-const SHELL = ['./','./index.html','./adam-full.html','./adam.html','./preview-mobile.html',
-  './assets/style.css','./assets/app.js','./data/adam-timeline.json',
-  './manifest.webmanifest','./version.json','./icons/icon-192.png','./icons/icon-512.png',
-  './icons/icon-maskable-512.png','./apple-touch-icon.png'];
-
-self.addEventListener('install', function (e) {
-  e.waitUntil((async function () {
-    const c = await caches.open(CACHE);
-    await Promise.all(SHELL.map(function (u) {
-      return c.add(new Request(u, { cache: 'reload' })).catch(function () {});
-    }));
-    await self.skipWaiting();
-  })());
+const VERSION='20261223-0530';
+const CACHE='sira-anbiya-'+VERSION;
+const SHELL=['./','./index.html','./data/library.json','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
+self.addEventListener('install',e=>{
+  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()).catch(()=>self.skipWaiting()));
 });
-
-self.addEventListener('activate', function (e) {
-  e.waitUntil((async function () {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter(function (k) { return k.indexOf('qisas-') === 0 && k !== CACHE; })
-      .map(function (k) { return caches.delete(k); }));
-    await self.clients.claim();
-  })());
+self.addEventListener('activate',e=>{
+  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
-
-function isMedia(u) {
-  return u.pathname.indexOf('/media/') !== -1 || /\.(mp4|webm|m4a|mp3|wav|ogg)$/i.test(u.pathname);
-}
-
-self.addEventListener('fetch', function (e) {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const u = new URL(req.url);
-  if (isMedia(u)) return;
-
-  if (u.origin !== self.location.origin) {
-    e.respondWith((async function () {
-      const hit = await caches.match(req);
-      if (hit) return hit;
-      try {
-        const res = await fetch(req);
-        if (res && (res.ok || res.type === 'opaque')) {
-          const c = await caches.open(CACHE); c.put(req, res.clone());
-        }
-        return res;
-      } catch (err) { return new Response('', { status: 504 }); }
-    })());
+self.addEventListener('fetch',e=>{
+  const req=e.request;
+  if(req.method!=='GET') return;
+  const url=new URL(req.url);
+  if(url.origin!==location.origin) return;
+  if(url.pathname.includes('/audio/')){
+    e.respondWith(caches.match(req).then(hit=>hit||fetch(req)));
     return;
   }
-
-  if (req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') !== -1) {
-    e.respondWith((async function () {
-      try {
-        const res = await fetch(req);
-        const c = await caches.open(CACHE); c.put(req, res.clone());
-        return res;
-      } catch (err) {
-        const hit = (await caches.match(req)) || (await caches.match('./index.html'));
-        return hit || new Response('<!doctype html><meta charset=utf-8><p>مفيش اتصال، والصفحة مش متخزنة.',
-          { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } });
-      }
-    })());
-    return;
-  }
-
-  e.respondWith((async function () {
-    const cached = await caches.match(req);
-    const net = fetch(req).then(function (res) {
-      if (res && res.ok) caches.open(CACHE).then(function (c) { c.put(req, res.clone()); });
-      return res;
-    }).catch(function () { return null; });
-    return cached || (await net) || new Response('', { status: 504 });
-  })());
+  e.respondWith(fetch(req).then(res=>{
+    const copy=res.clone();
+    caches.open(CACHE).then(c=>c.put(req,copy)).catch(()=>{});
+    return res;
+  }).catch(()=>caches.match(req).then(hit=>hit||caches.match('./index.html'))));
 });

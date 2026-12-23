@@ -2,150 +2,303 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>قصص الأنبياء</title>
-<meta name="description" content="فهرس الأنبياء: قصة كل نبي من مصادرها، مع حلقات الشيخ نبيل العوضي وفيديو لكل حدث.">
-<meta name="theme-color" content="#070B14">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="app-version" content="1.0.0+20261219-0750">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="قصص الأنبياء">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="canonical" href="https://qisas-al-anbiya-29m.pages.dev/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="قصص الأنبياء">
-<meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="قصص الأنبياء — قصة كل نبي من مصادرها">
-<meta property="og:description" content="فهرس الأنبياء: قصة كل نبي من القرآن والحديث وتفسير ابن كثير، مع حلقات الشيخ نبيل العوضي وفيديو لكل حدث.">
-<meta property="og:url" content="https://qisas-al-anbiya-29m.pages.dev/">
-<meta property="og:image" content="https://qisas-al-anbiya-29m.pages.dev/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="قصص الأنبياء">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="قصص الأنبياء — قصة كل نبي من مصادرها">
-<meta name="twitter:description" content="فهرس الأنبياء: قصة كل نبي من القرآن والحديث وتفسير ابن كثير، مع حلقات الشيخ نبيل العوضي وفيديو لكل حدث.">
-<meta name="twitter:image" content="https://qisas-al-anbiya-29m.pages.dev/og-image.png">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "قصص الأنبياء",
-  "url": "https://qisas-al-anbiya-29m.pages.dev/",
-  "inLanguage": "ar",
-  "description": "فهرس الأنبياء: قصة كل نبي من مصادرها، مع حلقات الشيخ نبيل العوضي وفيديو لكل حدث.",
-  "image": "https://qisas-al-anbiya-29m.pages.dev/og-image.png"
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>السيرة النبوية وقصص الأنبياء</title>
+<meta name="description" content="السيرة النبوية للشيخ أحمد عامر وقصص الأنبياء للشيخ نبيل العوضي — صوت فقط.">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --text:#12161f; --muted:#6b7280; --line:#e5e7eb;
+  --accent:#0f766e; --accent-soft:#e6f4f1; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+  --player:#ffffff;
 }
-</script>
+html[data-theme="dark"]{
+  --bg:#0b1220; --card:#131c2e; --text:#e8edf7; --muted:#94a3b8; --line:#1f2a3d;
+  --accent:#2dd4bf; --accent-soft:#0f2f2c; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+  --player:#101a2b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,Arial,sans-serif;
+  line-height:1.6; -webkit-text-size-adjust:100%;
+  padding-bottom:calc(104px + env(safe-area-inset-bottom));
+}
+header.app{
+  position:sticky; top:0; z-index:20; backdrop-filter:saturate(180%) blur(12px);
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  border-bottom:1px solid var(--line);
+}
+.hwrap{max-width:760px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; gap:12px}
+.hwrap h1{font-size:17px; margin:0; font-weight:700; letter-spacing:0}
+.hwrap .sub{font-size:12px; color:var(--muted); font-weight:400}
+.spacer{flex:1}
+.iconbtn{
+  background:var(--card); border:1px solid var(--line); color:var(--text);
+  width:38px; height:38px; border-radius:12px; display:grid; place-items:center; cursor:pointer;
+}
+main{max-width:760px; margin:0 auto; padding:8px 12px 24px}
+section.sec{margin-top:18px}
+.sec-head{display:flex; align-items:baseline; gap:8px; padding:6px 6px 10px}
+.sec-head h2{font-size:19px; margin:0; font-weight:800}
+.sec-head .count{font-size:12px; color:var(--muted)}
+.sec-head .spk{font-size:12px; color:var(--muted)}
+ul.list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+li.item{
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:10px 12px; display:flex; align-items:center; gap:12px; box-shadow:var(--shadow);
+  cursor:pointer; transition:border-color .15s ease, transform .06s ease;
+}
+li.item:active{transform:scale(.995)}
+li.item.playing{border-color:var(--accent); background:var(--accent-soft)}
+li.item .num{
+  flex:0 0 34px; height:34px; border-radius:10px; display:grid; place-items:center;
+  background:var(--bg); border:1px solid var(--line); font-size:13px; font-weight:700; color:var(--muted);
+}
+li.item.playing .num{background:var(--accent); color:#fff; border-color:transparent}
+li.item .meta{min-width:0; flex:1}
+li.item .t{font-size:15px; font-weight:600; margin:0; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical}
+li.item .d{font-size:12px; color:var(--muted); margin-top:2px; font-variant-numeric:tabular-nums}
+li.item .resume{color:var(--accent); font-weight:700}
+li.item .pb{
+  flex:0 0 40px; height:40px; border-radius:50%; border:none; cursor:pointer;
+  background:var(--accent); color:#fff; display:grid; place-items:center;
+}
+li.item .pb svg{width:18px;height:18px}
+footer.note{max-width:760px;margin:26px auto 8px;padding:0 16px;color:var(--muted);font-size:12px;text-align:center}
+
+/* player */
+.player{
+  position:fixed; inset-inline:0; bottom:0; z-index:40;
+  background:var(--player); border-top:1px solid var(--line);
+  box-shadow:0 -6px 24px rgba(16,24,40,.08);
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+  transform:translateY(110%); transition:transform .22s ease;
+}
+.player.show{transform:translateY(0)}
+.pwrap{max-width:760px;margin:0 auto}
+.ptop{display:flex;align-items:center;gap:10px}
+.ptitle{min-width:0;flex:1}
+.ptitle .n{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptitle .s{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{display:flex;align-items:center;gap:8px;margin-top:6px}
+.time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:38px;text-align:center}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:22px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent);margin-top:-5px;border:none}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border:none;border-radius:50%;background:var(--accent)}
+.ctrls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:2px}
+.cbtn{background:transparent;border:none;color:var(--text);cursor:pointer;display:grid;place-items:center;width:42px;height:42px;border-radius:50%}
+.cbtn svg{width:22px;height:22px}
+.cbtn.main{background:var(--accent);color:#fff;width:52px;height:52px}
+.cbtn.main svg{width:26px;height:26px}
+.cbtn.small{width:auto;padding:0 8px;font-size:12px;font-weight:700;color:var(--muted)}
+.speedtag{font-variant-numeric:tabular-nums}
+@media (min-width:640px){
+  .hwrap h1{font-size:19px}
+  li.item .t{font-size:16px}
+}
+</style>
 </head>
 <body>
-<div class="bg-glow" aria-hidden="true"></div>
-<div class="bg-pattern" aria-hidden="true"></div>
-
-<header class="topbar">
-  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span> قصص الأنبياء</a>
-  <span class="topbar-note">نسخة أولى</span>
+<header class="app">
+  <div class="hwrap">
+    <div>
+      <h1>السيرة النبوية وقصص الأنبياء</h1>
+      <div class="sub">صوت فقط</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="iconbtn" id="themeBtn" aria-label="تبديل المظهر" title="تبديل المظهر">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
 </header>
 
-<main>
-  <section class="hero">
-    <span class="hero-kicker">فهرس الأنبياء</span>
-    <h1 class="hero-title">قصص الأنبياء<br><span>على ترتيب حكاية الشيخ نبيل العوضي</span></h1>
-    <p class="hero-lede">قصة كل نبي مكتوبة من مصادرها: القرآن الكريم، والحديث النبوي، وقصص الأنبياء لابن كثير. ومعها حلقات الشيخ تُسمَع في مكانها، وفيديو لكل حدث يوريك الحدث وأنت بتسمع.</p>
-    <div class="hero-stats">
-      <div><strong>١٩</strong><span>قصة في الفهرس</span></div>
-      <div><strong>٥١</strong><span>حلقة صوتية</span></div>
-      <div><strong>٢</strong><span>موسم</span></div>
+<main id="app"></main>
+<footer class="note">التسجيلات للشيخ أحمد عامر (السيرة النبوية) والشيخ نبيل العوضي (قصص الأنبياء).</footer>
+
+<div class="player" id="player">
+  <div class="pwrap">
+    <div class="ptop">
+      <div class="ptitle">
+        <div class="n" id="pTitle">—</div>
+        <div class="s" id="pSub"></div>
+      </div>
     </div>
-  </section>
-
-  <section class="index-sec">
-    <div class="sec-head">
-      <h2>الفهرس</h2>
-      <p>اضغط على سيدنا آدم للبدء. الباقي بيتفتح قصة ورا قصة.</p>
+    <div class="bar">
+      <span class="time" id="tCur">0:00</span>
+      <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="شريط التقدم">
+      <span class="time" id="tDur">0:00</span>
     </div>
-    <div class="pgrid">
-<a class="pcard pcard-ready" href="adam-full.html"><span class="pcard-badge">ابدأ من هنا</span><span class="pcard-name">سيدنا آدم <em>عليه السلام</em></span><span class="pcard-count">٣ حلقات صوتية</span><span class="pcard-go">افتح القصة ←</span></a>
-<div class="pcard"><span class="pcard-name">ابنا آدم: هابيل وقابيل <em></em></span><span class="pcard-count">حلقة صوتية</span><span class="pcard-soon">قريبًا</span></div>
-<div class="pcard"><span class="pcard-name">سيدنا نوح <em>عليه السلام</em></span><span class="pcard-count">حلقتان صوتيتان</span><span class="pcard-soon">قريبًا</span></div>
-<div class="pcard"><span class="pcard-name">سيدنا هود <em>عليه السلام</em></span><span class="pcard-count">حلقتان صوتيتان</span><span class="pcard-soon">قريبًا</span></div>
-<div class="pcard"><span class="pcard-name">سيدنا صالح <em>عليه السلام</em></span><span class="pcard-count">٣ حلقات صوتية</span><span class="pcard-soon">قريبًا</span></div>
-<div class="pcard"><span class="pcard-name">سيدنا إبراهيم <em>عليه السلام</em></span><span class="pcard-count">٧ حلقات صوتية</span><span class="pcard-soon">قريبًا</span></div>
-<div class="pcard"><span class="pcard-name">سيدنا لوط <em>عليه السلام</em></span><span class="pcard-count">حلقة صوتية</span><span class="pcard-soon">قريبًا</span></div>
-<div class="pcard"><span class="pcard-name">سيدنا إسماعيل <em>عليه السلام</em></span><span class="pcard-count">٣ حلقات صوتية</span><span class="pcard-soon">قريبًا</span></div>
-<div class="pcard"><span class="pcard-name">سيدنا يوسف <em>عليه السلام</em></span><span class="pcard-count">٧ حلقات صوتية</span><span class="pcard-soon">قريبًا</span></div>
-<div class="pcard"><span class="pcard-name">سيدنا شعيب <em>عليه السلام</em></span><span class="pcard-count">حلقة صوتية</span><span class="pcard-soon">قريبًا</span></div>
-<div class="pcard"><span class="pcard-name">سيدنا أيوب <em>عليه السلام</em></span><span class="pcard-count">حلقة صوتية</span><span class="pcard-soon">قريبًا</span></div>
-<div class="pcard"><span class="pcard-name">سيدنا يونس <em>عليه السلام</em></span><span class="pcard-count">حلقة صوتية</span><span class="pcard-soon">قريبًا</span></div>
-<div class="pcard"><span class="pcard-name">سيدنا موسى <em>عليه السلام</em></span><span class="pcard-count">١٥ حلقات صوتية</span><span class="pcard-soon">قريبًا</span></div>
-<div class="pcard"><span class="pcard-name">سيدنا داود <em>عليه السلام</em></span><span class="pcard-count">حلقة صوتية</span><span class="pcard-soon">قريبًا</span></div>
-<div class="pcard"><span class="pcard-name">سيدنا سليمان <em>عليه السلام</em></span><span class="pcard-count">٣ حلقات صوتية</span><span class="pcard-soon">قريبًا</span></div>
-<div class="pcard"><span class="pcard-name">سيدنا إلياس واليسع وذو الكفل <em>عليهم السلام</em></span><span class="pcard-count">حلقة صوتية</span><span class="pcard-soon">قريبًا</span></div>
-<div class="pcard"><span class="pcard-name">سيدنا إدريس <em>عليه السلام</em></span><span class="pcard-count">حلقة صوتية</span><span class="pcard-soon">قريبًا</span></div>
-<div class="pcard"><span class="pcard-name">سيدنا أرميا ودانيال وعزير <em>عليهم السلام</em></span><span class="pcard-count">حلقة صوتية</span><span class="pcard-soon">قريبًا</span></div>
-<div class="pcard"><span class="pcard-name">آل عمران: سيدنا زكريا ويحيى وعيسى <em>عليهم السلام</em></span><span class="pcard-count">حلقة صوتية</span><span class="pcard-soon">قريبًا</span></div>
+    <div class="ctrls">
+      <button class="cbtn" id="prevBtn" aria-label="السابق">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14l-11-7z"/></svg>
+      </button>
+      <button class="cbtn" id="back10" aria-label="تأخير ١٠ ثوان">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9l5 4"/><path d="M6 9h7a5 5 0 1 1 0 10h-3"/></svg>
+      </button>
+      <button class="cbtn main" id="playBtn" aria-label="تشغيل">
+        <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="pauseIcon" style="display:none" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+      <button class="cbtn" id="fwd10" aria-label="تقديم ١٠ ثوان">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m13 5 5 4-5 4"/><path d="M18 9h-7a5 5 0 1 0 0 10h3"/></svg>
+      </button>
+      <button class="cbtn" id="nextBtn" aria-label="التالي">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg>
+      </button>
+      <button class="cbtn small" id="speedBtn" aria-label="سرعة التشغيل"><span class="speedtag">×1</span></button>
     </div>
-    <p class="index-note">عدد الحلقات محسوب من قائمتَي الموسم الأول والموسم الثاني على قناة الشيخ، وحلقتان مشتركتان بين سيدنا إبراهيم وسيدنا إسماعيل تُحسبان لكلٍّ منهما، وثلاث حلقات لسيدنا موسى موجودة على القناة خارج القائمة.</p>
-  </section>
+  </div>
+</div>
 
-  <section class="promise">
-    <h2>قاعدة العمل</h2>
-    <ul>
-      <li>«سيدنا» قبل كل اسم نبي، في كل صفحة.</li>
-      <li>الأنبياء والملائكة نور، لا صورة ولا ظل ولا تجسيد.</li>
-      <li>النص القرآني والحديث كما هما، من غير زيادة ولا نقص.</li>
-      <li>صوت الشيخ يُسمَع من قناته داخل التطبيق، مش ملف منزّل عندنا.</li>
-    </ul>
-  </section>
-</main>
-<footer class="foot">
-<p>قصص الأنبياء · الحلقات الصوتية من قناة الشيخ نبيل العوضي، تُشغَّل داخل التطبيق بمشغّل يوتيوب الرسمي.</p>
-<p class="foot-fine">النص القرآني بالرسم العثماني · الأحاديث من الصحيحين · التفسير لتفسير ابن كثير</p>
-<p class="foot-fine" id="pwa-state">بيتحقق من الأوفلاين…</p>
-</footer>
-<script src="assets/app.js"></script>
-
-
-
-
-
-
-
-
+<audio id="audio" preload="metadata"></audio>
 
 <script>
-(function(){
-  if (!('serviceWorker' in navigator)) return;
-  var hadController = !!navigator.serviceWorker.controller;
-  var reloading = false;
-  if (hadController) {
-    navigator.serviceWorker.addEventListener('controllerchange', function(){
-      if (reloading) return;
-      reloading = true;
-      location.reload();
-    });
-  }
-  window.addEventListener('load', function(){
-    navigator.serviceWorker.register('sw.js', { scope: './' }).then(function(reg){
-      reg.update();
-      document.documentElement.setAttribute('data-sw', 'ok');
-      var b = document.getElementById('pwa-state');
-      if (b) { b.textContent = 'أوفلاين شغال · الإصدار 1.0.0+20261219-0750'; b.classList.add('on'); }
-      if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-    }).catch(function(){
-      document.documentElement.setAttribute('data-sw', 'fail');
-      var b = document.getElementById('pwa-state');
-      if (b) b.textContent = 'الأوفلاين مش متسجل على المتصفح ده';
-    });
-  });
+const $ = (s)=>document.querySelector(s);
+const STORE_KEY='qisas-sb-pos-v1';
+const LAST_KEY='qisas-sb-last-v1';
+let LIB=null, flat=[], cur=-1, speeds=[1,1.25,1.5,0.75,1.75,2], speedIdx=0;
+let positions = JSON.parse(localStorage.getItem(STORE_KEY)||'{}');
+
+function fmt(s){
+  s=Math.max(0,Math.floor(s||0));
+  const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), ss=s%60;
+  return h>0 ? `${h}:${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}`
+             : `${m}:${String(ss).padStart(2,'0')}`;
+}
+function savePos(){
+  if(cur<0) return;
+  const it=flat[cur]; const t=$('#audio').currentTime||0;
+  positions[it.id]=t;
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(positions)); }catch(e){}
+}
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  try{ localStorage.setItem('qisas-sb-theme', t); }catch(e){}
+}
+(function initTheme(){
+  let t=null; try{ t=localStorage.getItem('qisas-sb-theme'); }catch(e){}
+  if(!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light':'dark';
+  setTheme(t);
 })();
+$('#themeBtn').onclick = ()=> setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+
+function render(){
+  const app=$('#app'); app.innerHTML='';
+  let idx=0;
+  LIB.sections.forEach(sec=>{
+    const s=document.createElement('section'); s.className='sec';
+    const head=document.createElement('div'); head.className='sec-head';
+    head.innerHTML=`<h2>${sec.name}</h2><span class="count">${sec.items.length}</span>`+
+      (sec.speaker?`<span class="spk">— ${sec.speaker}</span>`:'');
+    s.appendChild(head);
+    const ul=document.createElement('ul'); ul.className='list';
+    sec.items.forEach(it=>{
+      const myIdx=idx++;
+      const li=document.createElement('li'); li.className='item'; li.dataset.idx=myIdx;
+      const pos=positions[it.id]||0;
+      li.innerHTML=`<span class="num">${it.n}</span>
+        <span class="meta"><span class="t"></span>
+        <span class="d">${fmt(it.dur)}${pos>3?` · <span class="resume">واصل من ${fmt(pos)}</span>`:''}</span></span>
+        <button class="pb" aria-label="تشغيل"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>`;
+      li.querySelector('.t').textContent=it.title;
+      li.addEventListener('click',()=>playIdx(myIdx));
+      ul.appendChild(li);
+    });
+    s.appendChild(ul); app.appendChild(s);
+  });
+}
+function playIdx(i){
+  if(i<0||i>=flat.length) return;
+  savePos();
+  cur=i;
+  const it=flat[i];
+  const a=$('#audio');
+  a.src=it.file;
+  a.playbackRate=speeds[speedIdx];
+  const start=positions[it.id]||0;
+  a.addEventListener('loadedmetadata', function once(){
+    a.removeEventListener('loadedmetadata', once);
+    if(start>0 && start < a.duration-5) a.currentTime=start;
+  });
+  a.play().catch(()=>{});
+  $('#player').classList.add('show');
+  $('#pTitle').textContent = `${it.n}. ${it.title}`;
+  $('#pSub').textContent = it.sectionName + (it.speaker?` — ${it.speaker}`:'');
+  document.querySelectorAll('li.item').forEach(li=>li.classList.toggle('playing', +li.dataset.idx===i));
+  try{ localStorage.setItem(LAST_KEY, it.id); }catch(e){}
+}
+$('#audio').addEventListener('timeupdate',()=>{
+  const a=$('#audio');
+  if(!a.duration) return;
+  $('#tCur').textContent=fmt(a.currentTime);
+  $('#tDur').textContent=fmt(a.duration);
+  $('#seek').value=Math.round((a.currentTime/a.duration)*1000);
+  if(Math.floor(a.currentTime)%5===0) savePos();
+});
+$('#audio').addEventListener('play',()=>{ $('#playIcon').style.display='none'; $('#pauseIcon').style.display=''; });
+$('#audio').addEventListener('pause',()=>{ $('#playIcon').style.display=''; $('#pauseIcon').style.display='none'; savePos(); });
+$('#audio').addEventListener('ended',()=>{ savePos(); if(cur+1<flat.length) playIdx(cur+1); });
+$('#audio').addEventListener('error',()=>{ $('#pSub').textContent='تعذّر تشغيل الملف'; });
+$('#playBtn').onclick=()=>{
+  const a=$('#audio');
+  if(cur<0){ playIdx(0); return; }
+  if(a.paused) a.play(); else a.pause();
+};
+$('#seek').addEventListener('input',()=>{
+  const a=$('#audio'); if(!a.duration) return;
+  a.currentTime=(+$('#seek').value/1000)*a.duration;
+});
+function step(sec){
+  const a=$('#audio'); if(cur<0) return;
+  a.currentTime=Math.min(Math.max(0,a.currentTime+sec), (a.duration||0)-0.5);
+  savePos();
+}
+$('#back10').onclick=()=>step(-10);
+$('#fwd10').onclick=()=>step(10);
+function move(d){
+  if(cur<0) return;
+  const sec=flat[cur].sectionKey;
+  let i=cur+d;
+  while(i>=0 && i<flat.length && flat[i].sectionKey!==sec) i+=d;
+  if(i>=0 && i<flat.length) playIdx(i);
+}
+$('#prevBtn').onclick=()=>{ const a=$('#audio'); if(a.currentTime>3){ a.currentTime=0; return; } move(-1); };
+$('#nextBtn').onclick=()=>move(1);
+$('#speedBtn').onclick=()=>{
+  speedIdx=(speedIdx+1)%speeds.length;
+  $('#audio').playbackRate=speeds[speedIdx];
+  $('#speedBtn').querySelector('.speedtag').textContent='×'+speeds[speedIdx];
+};
+window.addEventListener('beforeunload', savePos);
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) savePos(); });
+
+fetch('./data/library.json').then(r=>r.json()).then(lib=>{
+  LIB=lib;
+  lib.sections.forEach(sec=>sec.items.forEach(it=>flat.push({...it, sectionKey:sec.name, sectionName:sec.name, speaker:sec.speaker})));
+  render();
+  const last=localStorage.getItem(LAST_KEY);
+  if(last){
+    const i=flat.findIndex(x=>x.id===last);
+    if(i>=0){
+      cur=i; const it=flat[i];
+      $('#player').classList.add('show');
+      $('#pTitle').textContent=`${it.n}. ${it.title}`;
+      $('#pSub').textContent=it.sectionName+(it.speaker?` — ${it.speaker}`:'');
+      $('#tDur').textContent=fmt(it.dur);
+      const p=positions[it.id]||0; if(p>0){ $('#tCur').textContent=fmt(p); $('#seek').value=Math.round((p/it.dur)*1000); }
+      document.querySelectorAll('li.item').forEach(li=>li.classList.toggle('playing', +li.dataset.idx===i));
+    }
+  }
+}).catch(()=>{ $('#app').innerHTML='<p style="padding:20px;text-align:center;color:#888">تعذّر تحميل قائمة الحلقات</p>'; });
+
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
 </script>
 </body>
 </html>
