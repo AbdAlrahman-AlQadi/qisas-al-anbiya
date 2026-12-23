@@ -141,6 +141,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:none;border-ra
 .sbox input::-webkit-search-cancel-button,.sbox input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
 .qclear[hidden]{display:none}
 .qclear{flex:0 0 26px;height:26px;border-radius:50%;border:none;background:var(--accent-soft);color:var(--text);font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.qcount[hidden]{display:none}
+.qcount{font-size:12px;color:var(--muted);padding:7px 6px 0}
 .qempty{margin:18px 6px;padding:16px;text-align:center;color:var(--muted);font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
 @media (min-width:640px){
   .hwrap h1{font-size:19px}
@@ -169,6 +171,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:none;border-ra
     <input id="q" type="search" placeholder="ابحث في الحلقات…" aria-label="بحث في الحلقات" autocomplete="off" spellcheck="false">
     <button class="qclear" id="qclear" aria-label="مسح البحث" hidden>×</button>
   </div>
+  <div class="qcount" id="qcount" hidden></div>
 </div>
 
 <main id="app"></main>
@@ -261,10 +264,11 @@ function render(){
   let idx=0, shown=0;
   LIB.sections.forEach(sec=>{
     const vis=sec.items.map(it=> !q || norm(it.title).includes(q));
-    if(!vis.some(Boolean)) return;
+    const secShown=vis.filter(Boolean).length;
+    if(!secShown) return;
     const s=document.createElement('section'); s.className='sec';
     const head=document.createElement('div'); head.className='sec-head';
-    head.innerHTML=`<h2>${sec.name}</h2><span class="count">${sec.items.length}</span>`+
+    head.innerHTML=`<h2>${sec.name}</h2><span class="count">${q? secShown+' من '+sec.items.length : sec.items.length}</span>`+
       (sec.speaker?`<span class="spk">— ${sec.speaker}</span>`:'');
     s.appendChild(head);
     const ul=document.createElement('ul'); ul.className='list';
@@ -315,6 +319,15 @@ function render(){
     app.appendChild(ab);
   }
   document.querySelectorAll('li.item').forEach(li=>li.classList.toggle('playing', +li.dataset.idx===cur));
+  const qc=$('#qcount');
+  if(q && shown>0){ qc.textContent=plural(shown); qc.hidden=false; }
+  else { qc.hidden=true; qc.textContent=''; }
+}
+function plural(n){
+  if(n===1) return 'نتيجة واحدة';
+  if(n===2) return 'نتيجتان';
+  if(n>=3 && n<=10) return n+' نتايج';
+  return n+' نتيجة';
 }
 const qEl=$('#q');
 function applyQ(){ Q=qEl.value; $('#qclear').hidden=!Q; render(); }
