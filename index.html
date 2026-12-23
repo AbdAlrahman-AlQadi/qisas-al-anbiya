@@ -309,7 +309,7 @@ function render(){
     d.textContent='مفيش حلقة بالاسم ده — جرّب كلمة تانية';
     app.appendChild(d);
   }
-  if(LIB.about && LIB.about.lines){
+  if(!q && LIB.about && LIB.about.lines){
     const ab=document.createElement('div'); ab.className='about';
     ab.innerHTML='<h3>عن التطبيق</h3>'+LIB.about.lines.map(x=>`<p>${x}</p>`).join('');
     app.appendChild(ab);
