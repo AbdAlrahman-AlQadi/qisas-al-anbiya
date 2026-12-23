@@ -1,4 +1,4 @@
-const VERSION='20261223-0530';
+const VERSION='20261223-1140';
 const CACHE='sira-anbiya-'+VERSION;
 const SHELL=['./','./index.html','./data/library.json','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{
