@@ -435,7 +435,9 @@ function playIdx(i){
   const start=positions[it.id]||0;
   a.addEventListener('loadedmetadata', function once(){
     a.removeEventListener('loadedmetadata', once);
-    if(start>0 && start < a.duration-5) a.currentTime=start;
+    try{
+      if(start>0 && isFinite(a.duration) && a.duration>0 && start < a.duration-5) a.currentTime=start;
+    }catch(e){ console.warn('restore position failed', e); }
   });
   const myi=i;
   (async()=>{
@@ -468,10 +470,16 @@ $('#audio').addEventListener('ended',()=>{
   if(nx>=0){ playIdx(nx); toastNext(nx); }
 });
 $('#audio').addEventListener('error',()=>{ $('#pSub').textContent='تعذّر تشغيل الملف'; });
-$('#playBtn').onclick=()=>{
+function playCurrent(){
   const a=$('#audio');
   if(cur<0){ if(flat[0]) playId(flat[0].id); return; }
-  if(a.paused) a.play(); else a.pause();
+  if(!a.currentSrc){ playId(flat[cur].id); return; }   // بعد reload المشغل مسترجع بس من غير مصدر: نحمّله الأول
+  a.play().catch(()=>{});
+}
+$('#playBtn').onclick=()=>{
+  const a=$('#audio');
+  if(!a.currentSrc){ playCurrent(); return; }
+  if(a.paused) playCurrent(); else a.pause();
 };
 $('#seek').addEventListener('input',()=>{
   const a=$('#audio'); const d=adur(); if(!d) return;
@@ -510,8 +518,9 @@ fetch('./data/library.json').then(r=>r.json()).then(lib=>{
   rebuildIdx();
   render();
   try{ buildResume(); }catch(e){}
-  const last=localStorage.getItem(LAST_KEY);
-  if(last){
+  let last=null;
+  try{ last=localStorage.getItem(LAST_KEY); }catch(e){}
+  if(last) try{
     const i=flat.findIndex(x=>x.id===last);
     if(i>=0){
       cur=i; const it=flat[i];
@@ -522,7 +531,7 @@ fetch('./data/library.json').then(r=>r.json()).then(lib=>{
       const p=positions[it.id]||0; if(p>0){ $('#tCur').textContent=fmt(p); $('#seek').value=Math.round((p/it.dur)*1000); }
       document.querySelectorAll('li.item').forEach(li=>li.classList.toggle('playing', li.dataset.id===it.id));
     }
-  }
+  }catch(e){ console.warn('restore last episode failed', e); }
 }).catch(()=>{ $('#app').innerHTML='<p style="padding:20px;text-align:center;color:#888">تعذّر تحميل قائمة الحلقات</p>'; });
 
 
@@ -834,7 +843,7 @@ function setMediaSession(it){
     });
     const a=$('#audio');
     const set=(k,fn)=>{ try{ navigator.mediaSession.setActionHandler(k,fn); }catch(e){} };
-    set('play',()=>a.play().catch(()=>{}));
+    set('play',()=>playCurrent());
     set('pause',()=>a.pause());
     set('seekbackward',(d)=>step(-(d&&d.seekOffset?d.seekOffset:10)));
     set('seekforward',(d)=>step(d&&d.seekOffset?d.seekOffset:10));
