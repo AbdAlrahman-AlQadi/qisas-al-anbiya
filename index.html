@@ -144,6 +144,37 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:none;border-ra
 .qcount[hidden]{display:none}
 .qcount{font-size:12px;color:var(--muted);padding:7px 6px 0}
 .qempty{margin:18px 6px;padding:16px;text-align:center;color:var(--muted);font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
+
+.dlbtn{flex:0 0 34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font-size:12px;font-weight:800;cursor:pointer;display:grid;place-items:center;padding:0;font-variant-numeric:tabular-nums}
+.dlbtn.done{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.dlbtn.busy{color:var(--text);border-color:var(--gold)}
+.dlbtn.fail{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
+html[data-theme="dark"] .dlbtn.fail{background:#3b1d1d;border-color:#7f1d1d;color:#fca5a5}
+.dlsec{margin-inline-start:auto;background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;font-size:12px;padding:5px 10px;border-radius:10px;cursor:pointer}
+.sec-head{flex-wrap:wrap}
+.autobtn{margin-inline-start:auto;background:transparent;border:1px solid var(--player-line);color:var(--player-dim);font:inherit;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer}
+.autobtn.on{border-color:var(--gold);color:var(--gold)}
+#dlbar{position:fixed;top:0;inset-inline:0;z-index:60;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;text-align:center;padding:6px 10px;transform:translateY(-110%);transition:transform .2s ease}
+#dlbar.show{transform:translateY(0)}
+#toast{position:fixed;inset-inline:0;top:12px;z-index:70;display:flex;justify-content:center;pointer-events:none}
+#toast .tmsg{background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:var(--shadow);opacity:0;transition:opacity .2s;max-width:92vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast .tmsg.show{opacity:1}
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(8,25,15,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheetbox{background:var(--bg);color:var(--text);width:100%;max-width:760px;max-height:82vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.sheethead{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sheethead h3{margin:0;font-size:15px}
+.sheethead button{margin-inline-start:auto;background:var(--card);border:1px solid var(--line);color:var(--text);width:30px;height:30px;border-radius:9px;font-size:16px;cursor:pointer}
+.sheetmeta{padding:10px 16px;font-size:12px;color:var(--muted);line-height:1.9}
+.sheetlist{overflow:auto;padding:0 12px 12px}
+.dlg{font-size:12px;font-weight:800;color:var(--muted);padding:10px 4px 6px}
+.dlrow{display:flex;align-items:center;gap:10px;padding:9px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:6px}
+.dlrow .t{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dlrow .sz{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dlrow button{background:transparent;border:1px solid var(--line);color:#b91c1c;border-radius:9px;padding:4px 8px;font-size:11px;cursor:pointer}
+.sheetfoot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:10px}
+.sheetfoot button{flex:1;background:var(--accent);color:var(--on-accent);border:none;border-radius:12px;padding:11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sheetfoot button.danger{background:#b91c1c;color:#fff}
 @media (min-width:640px){
   .hwrap h1{font-size:19px}
   li.item .t{font-size:16px}
@@ -159,6 +190,9 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:none;border-ra
       <div class="sub">صوت فقط</div>
     </div>
     <div class="spacer"></div>
+    <button class="iconbtn" id="dlmgrBtn" aria-label="إدارة التحميلات" title="إدارة التحميلات">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+    </button>
     <button class="iconbtn" id="themeBtn" aria-label="تبديل المظهر" title="تبديل المظهر">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     </button>
@@ -184,6 +218,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:none;border-ra
         <div class="n" id="pTitle">—</div>
         <div class="s" id="pSub"></div>
       </div>
+      <button class="autobtn on" id="autoBtn" aria-pressed="true" title="تشغيل الحلقة اللي بعدها تلقائيًا">تلقائي</button>
     </div>
     <div class="bar">
       <span class="time" id="tCur">0:00</span>
@@ -262,7 +297,7 @@ function render(){
   const app=$('#app'); app.innerHTML='';
   const q=norm(Q);
   let idx=0, shown=0;
-  LIB.sections.forEach(sec=>{
+  LIB.sections.forEach((sec,si)=>{
     const vis=sec.items.map(it=> !q || norm(it.title).includes(q));
     const secShown=vis.filter(Boolean).length;
     if(!secShown) return;
@@ -273,6 +308,9 @@ function render(){
     s.appendChild(head);
     const ul=document.createElement('ul'); ul.className='list';
     const groups=sec.groups||[];
+    const dlS=document.createElement('button');
+    dlS.className='dlsec'; dlS.dataset.sec=si; dlS.textContent='نزّل القسم كله';
+    head.appendChild(dlS);
     sec.items.forEach((it,ii)=>{
       const gi=groups.findIndex(g=>g.before===it.n);
       if(gi>=0){
@@ -301,7 +339,8 @@ function render(){
       li.innerHTML=`<span class="num">${it.n}</span>
         <span class="meta"><span class="t"></span>
         <span class="d">${fmt(it.dur)}${pos>3?` · <span class="resume">واصل من ${fmt(pos)}</span>`:''}</span></span>
-        <button class="pb" aria-label="تشغيل"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>`;
+        <button class="pb" aria-label="تشغيل"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+        <button class="dlbtn${dlCls(it.id)}" data-dl="${it.id}" aria-label="تحميل الحلقة" title="تحميل للسمع بدون نت">${dlTxt(it.id)}</button>`;
       li.querySelector('.t').textContent=it.title;
       li.addEventListener('click',()=>playIdx(myIdx));
       ul.appendChild(li);
@@ -341,7 +380,6 @@ function playIdx(i){
   const it=flat[i];
   curDur=it.dur||0;
   const a=$('#audio');
-  a.src=it.file;
   $('#tDur').textContent=fmt(curDur);
   $('#tCur').textContent='0:00';
   $('#seek').value=0;
@@ -351,7 +389,13 @@ function playIdx(i){
     a.removeEventListener('loadedmetadata', once);
     if(start>0 && start < a.duration-5) a.currentTime=start;
   });
-  a.play().catch(()=>{});
+  const myi=i;
+  (async()=>{
+    const u=await srcFor(it);
+    if(cur!==myi) return;
+    a.src=u;
+    a.play().catch(()=>{});
+  })();
   $('#player').classList.add('show');
   $('#pTitle').textContent = `${it.n}. ${it.title}`;
   $('#pSub').textContent = it.sectionName + (it.speaker?` — ${it.speaker}`:'');
@@ -369,7 +413,12 @@ $('#audio').addEventListener('timeupdate',()=>{
 });
 $('#audio').addEventListener('play',()=>{ $('#playIcon').style.display='none'; $('#pauseIcon').style.display=''; });
 $('#audio').addEventListener('pause',()=>{ $('#playIcon').style.display=''; $('#pauseIcon').style.display='none'; savePos(); });
-$('#audio').addEventListener('ended',()=>{ savePos(); if(cur+1<flat.length) playIdx(cur+1); });
+$('#audio').addEventListener('ended',()=>{
+  savePos();
+  if(!autoplayOn) return;
+  const nx=nextInSection(cur);
+  if(nx>=0){ playIdx(nx); toastNext(nx); }
+});
 $('#audio').addEventListener('error',()=>{ $('#pSub').textContent='تعذّر تشغيل الملف'; });
 $('#playBtn').onclick=()=>{
   const a=$('#audio');
@@ -423,6 +472,257 @@ fetch('./data/library.json').then(r=>r.json()).then(lib=>{
     }
   }
 }).catch(()=>{ $('#app').innerHTML='<p style="padding:20px;text-align:center;color:#888">تعذّر تحميل قائمة الحلقات</p>'; });
+
+
+/* ================= auto-advance + offline downloads ================= */
+let autoplayOn = true;
+try{ autoplayOn = localStorage.getItem('qisas-sb-auto')!=='0'; }catch(e){}
+function paintAuto(){
+  const b=$('#autoBtn'); if(!b) return;
+  b.classList.toggle('on',autoplayOn);
+  b.setAttribute('aria-pressed',autoplayOn?'true':'false');
+  b.textContent = autoplayOn ? 'تلقائي' : 'تلقائي (موقوف)';
+}
+$('#autoBtn').onclick=()=>{
+  autoplayOn=!autoplayOn;
+  try{ localStorage.setItem('qisas-sb-auto', autoplayOn?'1':'0'); }catch(e){}
+  paintAuto();
+};
+paintAuto();
+function nextInSection(i){
+  if(i<0) return -1;
+  const key=flat[i].sectionKey;
+  for(let j=i+1;j<flat.length && flat[j].sectionKey===key;j++){
+    if(flat[j].file && !flat[j].pending) return j;
+  }
+  return -1;
+}
+function toast(msg){
+  let w=$('#toast');
+  if(!w){ w=document.createElement('div'); w.id='toast'; document.body.appendChild(w); }
+  let m=w.firstElementChild;
+  if(!m){ m=document.createElement('div'); m.className='tmsg'; w.appendChild(m); }
+  m.textContent=msg; m.classList.add('show');
+  clearTimeout(m._t); m._t=setTimeout(()=>m.classList.remove('show'),3800);
+}
+function toastNext(i){ toast('الحلقة التالية: '+flat[i].n+'. '+flat[i].title); }
+
+const DB_NAME='qisas-dl', DB_VER=1, STORE='files', META='meta', SCHEMA=1;
+let db=null, dlIndex=new Set(), dlProgress={}, dlFail={}, curObjURL=null, bulk=null, quotaHit=false;
+function idb(){
+  return new Promise((res,rej)=>{
+    if(db) return res(db);
+    let r;
+    try{ r=indexedDB.open(DB_NAME,DB_VER); }catch(e){ return rej(e); }
+    r.onupgradeneeded=()=>{
+      const d=r.result;
+      if(!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE,{keyPath:'id'});
+      if(!d.objectStoreNames.contains(META)) d.createObjectStore(META,{keyPath:'k'});
+    };
+    r.onsuccess=()=>{ db=r.result; res(db); };
+    r.onerror=()=>rej(r.error);
+  });
+}
+function tx(store,mode,fn){
+  return idb().then(d=>new Promise((res,rej)=>{
+    const t=d.transaction(store,mode); let out;
+    const q=fn(t.objectStore(store));
+    if(q) q.onsuccess=()=>{ out=q.result; };
+    t.oncomplete=()=>res(out);
+    t.onerror=()=>rej(t.error);
+    t.onabort=()=>rej(t.error||new Error('abort'));
+  }));
+}
+const dlAll  = ()=>tx(STORE,'readonly',o=>o.getAll()).then(r=>r||[]);
+const dlGet  = id=>tx(STORE,'readonly',o=>o.get(id)).then(r=>r||null);
+const dlPut  = rec=>tx(STORE,'readwrite',o=>o.put(rec));
+const dlDel  = id=>tx(STORE,'readwrite',o=>o.delete(id));
+const dlClear= ()=>tx(STORE,'readwrite',o=>o.clear());
+const metaSet=(k,v)=>tx(META,'readwrite',o=>o.put({k,v}));
+const metaGet=k=>tx(META,'readonly',o=>o.get(k)).then(r=>r?r.v:null);
+
+async function initDownloads(){
+  try{
+    const v=await metaGet('schema');
+    if(v===null||v<SCHEMA){ await metaSet('schema',SCHEMA); }
+    const rows=await dlAll();
+    dlIndex=new Set(rows.map(r=>r.id));
+  }catch(e){ console.warn('IndexedDB unavailable',e); }
+}
+function fmtBytes(b){
+  if(!b||b<0) return '0 بايت';
+  const u=['بايت','ك.ب','م.ب','ج.ب']; let i=0, n=b;
+  while(n>=1024 && i<u.length-1){ n/=1024; i++; }
+  return (n>=10||i===0?Math.round(n):n.toFixed(1))+' '+u[i];
+}
+function dlCls(id){
+  if(dlIndex.has(id)) return ' done';
+  if(dlProgress[id]!=null) return ' busy';
+  if(dlFail[id]) return ' fail';
+  return '';
+}
+function dlTxt(id){
+  if(dlIndex.has(id)) return '✓';
+  if(dlProgress[id]!=null) return dlProgress[id]+'%';
+  if(dlFail[id]) return '↻';
+  return '↓';
+}
+function paintDl(id){
+  const b=document.querySelector('.dlbtn[data-dl="'+id+'"]');
+  if(!b) return;
+  b.className='dlbtn'+dlCls(id);
+  b.textContent=dlTxt(id);
+}
+function paintAllDl(){ [...document.querySelectorAll('.dlbtn')].forEach(b=>{ const id=b.dataset.dl; b.className='dlbtn'+dlCls(id); b.textContent=dlTxt(id); }); }
+function bar(show,text){
+  let el=$('#dlbar');
+  if(!el){ el=document.createElement('div'); el.id='dlbar'; document.body.appendChild(el); }
+  if(text!=null) el.textContent=text;
+  el.classList.toggle('show',!!show);
+}
+async function freeSpace(){
+  try{
+    if(navigator.storage && navigator.storage.estimate){
+      const e=await navigator.storage.estimate();
+      return {usage:e.usage||0, quota:e.quota||0, free:Math.max(0,(e.quota||0)-(e.usage||0))};
+    }
+  }catch(e){}
+  return null;
+}
+async function download(it){
+  if(!it||!it.file||it.pending) return false;
+  if(dlIndex.has(it.id)) return true;
+  if(dlProgress[it.id]!=null) return false;
+  const sp=await freeSpace();
+  if(sp && it.size && sp.free < it.size*1.15){
+    toast('المساحة على الجهاز قربت تخلص — امسح بعض التحميلات الأول');
+    dlFail[it.id]=true; paintDl(it.id); quotaHit=true; return false;
+  }
+  dlProgress[it.id]=0; paintDl(it.id);
+  try{
+    const res=await fetch(it.file,{cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const total=+(res.headers.get('content-length')||it.size||0);
+    let blob;
+    if(res.body && res.body.getReader){
+      const rd=res.body.getReader(); const chunks=[]; let got=0;
+      for(;;){
+        const {done,value}=await rd.read();
+        if(done) break;
+        chunks.push(value); got+=value.length;
+        if(total){ dlProgress[it.id]=Math.min(99,Math.round(got/total*100)); paintDl(it.id); }
+      }
+      blob=new Blob(chunks,{type:'audio/ogg'});
+    } else { blob=await res.blob(); }
+    await dlPut({id:it.id,blob,size:blob.size,title:it.title,n:it.n,section:it.sectionKey,ts:Date.now()});
+    dlIndex.add(it.id); delete dlProgress[it.id]; delete dlFail[it.id]; paintDl(it.id);
+    return true;
+  }catch(e){
+    delete dlProgress[it.id]; dlFail[it.id]=true; paintDl(it.id);
+    if(e && (e.name==='QuotaExceededError' || e.code===22)){
+      quotaHit=true;
+      toast('المساحة على الجهاز خلصت — امسح بعض التحميلات');
+    } else {
+      toast('تعذّر تحميل «'+it.title+'» — اضغط ↓ تاني للمحاولة');
+    }
+    return false;
+  }
+}
+async function downloadSection(si){
+  const sec=LIB.sections[si]; if(!sec) return;
+  const todo=flat.filter(x=>x.sectionKey===sec.name && x.file && !x.pending && !dlIndex.has(x.id));
+  if(!todo.length){ toast('القسم ده متحمّل بالكامل'); return; }
+  quotaHit=false; bulk={done:0,total:todo.length};
+  bar(true,'جاري التحميل — 0 من '+bulk.total);
+  for(const it of todo){
+    await download(it);
+    bulk.done++; bar(true,'جاري التحميل — '+bulk.done+' من '+bulk.total);
+    if(quotaHit) break;
+  }
+  const ok=bulk.done, tot=bulk.total; bulk=null;
+  setTimeout(()=>bar(false),1200);
+  toast(quotaHit ? ('وقفت عند '+ok+' من '+tot+' — المساحة خلصت') : ('خلص تنزيل '+ok+' من '+tot));
+}
+async function srcFor(it){
+  if(dlIndex.has(it.id)){
+    try{
+      const rec=await dlGet(it.id);
+      if(rec && rec.blob){
+        if(curObjURL){ try{ URL.revokeObjectURL(curObjURL); }catch(e){} }
+        curObjURL=URL.createObjectURL(rec.blob);
+        return curObjURL;
+      }
+    }catch(e){}
+  }
+  return it.file;
+}
+document.addEventListener('click',e=>{
+  const d=e.target.closest && e.target.closest('.dlbtn');
+  if(d){ e.stopPropagation(); e.preventDefault();
+    const id=d.dataset.dl;
+    const it=flat.find(x=>x.id===id);
+    if(it){ delete dlFail[id]; download(it); }
+    return;
+  }
+  const s2=e.target.closest && e.target.closest('.dlsec');
+  if(s2){ e.stopPropagation(); e.preventDefault(); downloadSection(+s2.dataset.sec); }
+},true);
+/* downloads manager sheet */
+function buildSheet(){
+  let w=$('#dlSheet');
+  if(w) return w;
+  w=document.createElement('div'); w.className='sheet'; w.id='dlSheet'; w.hidden=true;
+  w.innerHTML=`<div class="sheetbox">
+    <div class="sheethead"><h3>التحميلات</h3><button id="dlClose" aria-label="إغلاق">×</button></div>
+    <div class="sheetmeta" id="dlMeta"></div>
+    <div class="sheetlist" id="dlList"></div>
+    <div class="sheetfoot"><button class="danger" id="dlAllDel">حذف الكل</button></div>
+  </div>`;
+  document.body.appendChild(w);
+  w.addEventListener('click',ev=>{ if(ev.target===w) w.hidden=true; });
+  w.querySelector('#dlClose').onclick=()=>{ w.hidden=true; };
+  w.querySelector('#dlAllDel').onclick=async()=>{
+    if(!confirm('تحذف كل الحلقات المت حمّلة من الجهاز؟')) return;
+    await dlClear(); dlIndex=new Set(); paintAllDl(); openSheet();
+  };
+  w.querySelector('#dlList').addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-del]');
+    if(!b) return;
+    await dlDel(b.dataset.del); dlIndex.delete(b.dataset.del); paintAllDl(); openSheet();
+  });
+  return w;
+}
+async function openSheet(){
+  const w=buildSheet();
+  const rows=(await dlAll().catch(()=>[])).sort((a,b)=>(a.ts||0)-(b.ts||0));
+  const total=rows.reduce((s,r)=>s+(r.size||0),0);
+  const sp=await freeSpace();
+  const meta=$('#dlMeta');
+  meta.innerHTML=''
+    + '<div>عدد الحلقات المتحمّلة: <b>'+rows.length+'</b></div>'
+    + '<div>الحجم الكلي: <b>'+fmtBytes(total)+'</b></div>'
+    + (sp?('<div>مساحة تقديرية فاضية على الجهاز: <b>'+fmtBytes(sp.free)+'</b></div>'):'')
+    + '<div style="margin-top:6px">التحميلات محفوظة على الجهاز ده بس — مش بتتزامن بين الأجهزة، وبتبقى متاحة بدون نت.</div>';
+  const list=$('#dlList');
+  if(!rows.length){ list.innerHTML='<div class="dlg">مفيش حلقات متحمّلة لحد دلوقتي.</div>'; w.hidden=false; return; }
+  const bySec={};
+  rows.forEach(r=>{ (bySec[r.section]=bySec[r.section]||[]).push(r); });
+  let html='';
+  Object.keys(bySec).forEach(sec=>{
+    const rs=bySec[sec];
+    const st=rs.reduce((s,r)=>s+(r.size||0),0);
+    html+='<div class="dlg">'+sec+' — '+rs.length+' حلقة · '+fmtBytes(st)+'</div>';
+    rs.forEach(r=>{
+      html+='<div class="dlrow"><span class="t">'+String(r.n)+'. '+r.title+'</span>'
+        + '<span class="sz">'+fmtBytes(r.size)+'</span>'
+        + '<button data-del="'+r.id+'">حذف</button></div>';
+    });
+  });
+  list.innerHTML=html;
+  w.hidden=false;
+}
+$('#dlmgrBtn').onclick=openSheet;
+initDownloads().then(()=>paintAllDl());
 
 if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
 </script>
