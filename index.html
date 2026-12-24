@@ -289,11 +289,17 @@ function fmt(s){
   return h>0 ? `${h}:${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}`
              : `${m}:${String(ss).padStart(2,'0')}`;
 }
+let lastCardPaint=0;
 function savePos(){
   if(cur<0) return;
-  const it=flat[cur]; const t=$('#audio').currentTime||0;
+  const a=$('#audio');
+  const it=flat[cur];
+  if(!a.currentSrc || a.readyState===0) return;   // nothing loaded: never overwrite a stored position with 0
+  const t=a.currentTime||0;
+  if(t<=0 && (positions[it.id]||0)>5) return;
   positions[it.id]=t;
   try{ localStorage.setItem(STORE_KEY, JSON.stringify(positions)); }catch(e){}
+  if(Date.now()-lastCardPaint>4000){ lastCardPaint=Date.now(); try{ buildResume(); }catch(e){} }
 }
 function setTheme(t){
   document.documentElement.setAttribute('data-theme', t);
@@ -540,7 +546,7 @@ function toast(msg){
 function toastNext(i){ toast('الحلقة التالية: '+flat[i].n+'. '+flat[i].title); }
 
 const DB_NAME='qisas-dl', DB_VER=1, STORE='files', META='meta', SCHEMA=1;
-let db=null, dlIndex=new Set(), dlProgress={}, dlFail={}, curObjURL=null, bulk=null, quotaHit=false;
+let db=null, dlIndex=new Set(), dlProgress={}, dlFail={}, dlErr={}, curObjURL=null, bulk=null, quotaHit=false;
 function idb(){
   return new Promise((res,rej)=>{
     if(db) return res(db);
@@ -621,6 +627,22 @@ async function freeSpace(){
   }catch(e){}
   return null;
 }
+async function fetchOnce(it){
+  const res=await fetch(it.file,{cache:'no-store'});
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  const total=+(res.headers.get('content-length')||it.size||0);
+  if(res.body && res.body.getReader){
+    const rd=res.body.getReader(); const chunks=[]; let got=0;
+    for(;;){
+      const {done,value}=await rd.read();
+      if(done) break;
+      chunks.push(value); got+=value.length;
+      if(total){ dlProgress[it.id]=Math.min(99,Math.round(got/total*100)); paintDl(it.id); }
+    }
+    return new Blob(chunks,{type:'audio/ogg'});
+  }
+  return await res.blob();
+}
 async function download(it){
   if(!it||!it.file||it.pending) return false;
   if(dlIndex.has(it.id)) return true;
@@ -628,37 +650,43 @@ async function download(it){
   const sp=await freeSpace();
   if(sp && it.size && sp.free < it.size*1.15){
     toast('المساحة على الجهاز قربت تخلص — امسح بعض التحميلات الأول');
-    dlFail[it.id]=true; paintDl(it.id); quotaHit=true; return false;
+    dlFail[it.id]=true; dlErr[it.id]='المساحة مش كفاية'; paintDl(it.id); quotaHit=true; return false;
   }
-  dlProgress[it.id]=0; paintDl(it.id);
-  try{
-    const res=await fetch(it.file,{cache:'no-store'});
-    if(!res.ok) throw new Error('HTTP '+res.status);
-    const total=+(res.headers.get('content-length')||it.size||0);
-    let blob;
-    if(res.body && res.body.getReader){
-      const rd=res.body.getReader(); const chunks=[]; let got=0;
-      for(;;){
-        const {done,value}=await rd.read();
-        if(done) break;
-        chunks.push(value); got+=value.length;
-        if(total){ dlProgress[it.id]=Math.min(99,Math.round(got/total*100)); paintDl(it.id); }
-      }
-      blob=new Blob(chunks,{type:'audio/ogg'});
-    } else { blob=await res.blob(); }
-    await dlPut({id:it.id,blob,size:blob.size,title:it.title,n:it.n,section:it.sectionKey,ts:Date.now()});
-    dlIndex.add(it.id); delete dlProgress[it.id]; delete dlFail[it.id]; paintDl(it.id);
-    return true;
-  }catch(e){
-    delete dlProgress[it.id]; dlFail[it.id]=true; paintDl(it.id);
-    if(e && (e.name==='QuotaExceededError' || e.code===22)){
+  let blob=null, err=null;
+  for(let attempt=1;attempt<=2;attempt++){
+    dlProgress[it.id]=0; paintDl(it.id);
+    try{ blob=await fetchOnce(it); err=null; break; }
+    catch(e){ err=e; delete dlProgress[it.id]; paintDl(it.id); if(attempt===1) await new Promise(r=>setTimeout(r,900)); }
+  }
+  if(!blob){
+    dlFail[it.id]=true;
+    const why=(err&&(err.message||err.name))||'خطأ غير معروف';
+    dlErr[it.id]=why;
+    try{ console.warn('download failed', it.file, why); }catch(e){}
+    if(err && (err.name==='QuotaExceededError' || err.code===22)){
       quotaHit=true;
       toast('المساحة على الجهاز خلصت — امسح بعض التحميلات');
     } else {
-      toast('تعذّر تحميل «'+it.title+'» — اضغط ↓ تاني للمحاولة');
+      toast('تعذّر تحميل «'+it.title+'» — '+why+' — اضغط ↻ للمحاولة');
     }
     return false;
   }
+  try{
+    await dlPut({id:it.id,blob,size:blob.size,title:it.title,n:it.n,section:it.sectionKey,ts:Date.now()});
+  }catch(e){
+    dlFail[it.id]=true;
+    const why=(e&&(e.message||e.name))||'فشل التخزين';
+    dlErr[it.id]=why;
+    try{ console.warn('idb put failed', it.id, why); }catch(_){}
+    if(e && (e.name==='QuotaExceededError' || e.code===22)){
+      quotaHit=true; toast('المساحة على الجهاز خلصت — امسح بعض التحميلات');
+    } else {
+      toast('تعذّر حفظ «'+it.title+'» على الجهاز — '+why);
+    }
+    return false;
+  }
+  dlIndex.add(it.id); delete dlProgress[it.id]; delete dlFail[it.id]; delete dlErr[it.id]; paintDl(it.id);
+  return true;
 }
 async function downloadSection(si){
   const sec=LIB.sections[si]; if(!sec) return;
