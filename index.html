@@ -175,6 +175,21 @@ html[data-theme="dark"] .dlbtn.fail{background:#3b1d1d;border-color:#7f1d1d;colo
 .sheetfoot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:10px}
 .sheetfoot button{flex:1;background:var(--accent);color:var(--on-accent);border:none;border-radius:12px;padding:11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .sheetfoot button.danger{background:#b91c1c;color:#fff}
+
+.resume{max-width:760px;margin:0 auto;padding:10px 12px 0}
+.resumebox{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow)}
+.resumebox .rt{min-width:0;flex:1}
+.resumebox .rn{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resumebox .rs{font-size:11px;color:var(--muted)}
+.resumebox .rbar{height:3px;border-radius:2px;background:var(--line);margin-top:6px;overflow:hidden}
+.resumebox .rbar i{display:block;height:100%;background:var(--accent)}
+.resumebox .go{background:var(--accent);color:var(--on-accent);border:none;border-radius:10px;padding:7px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.resumebox .x{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:10px;width:28px;height:28px;cursor:pointer;font-size:15px;line-height:1}
+.sleepmenu{position:fixed;z-index:90;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px;display:flex;flex-wrap:wrap;gap:6px;max-width:300px}
+.sleepmenu[hidden]{display:none}
+.sleepmenu button{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 10px;font:inherit;font-size:12px;cursor:pointer}
+.sleepmenu button.cancel{color:#b91c1c}
+#sleepBtn{min-width:52px}
 @media (min-width:640px){
   .hwrap h1{font-size:19px}
   li.item .t{font-size:16px}
@@ -198,6 +213,8 @@ html[data-theme="dark"] .dlbtn.fail{background:#3b1d1d;border-color:#7f1d1d;colo
     </button>
   </div>
 </header>
+
+<div class="resume" id="resume" hidden></div>
 
 <div class="searchbar">
   <div class="sbox">
@@ -224,6 +241,7 @@ html[data-theme="dark"] .dlbtn.fail{background:#3b1d1d;border-color:#7f1d1d;colo
       <span class="time" id="tCur">0:00</span>
       <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="شريط التقدم">
       <span class="time" id="tDur">0:00</span>
+      <button class="cbtn small" id="sleepBtn" aria-label="مؤقت النوم"><span class="speedtag" id="sleepLbl">مؤقت</span></button>
     </div>
     <div class="ctrls">
       <button class="cbtn" id="prevBtn" aria-label="السابق">
@@ -253,7 +271,8 @@ html[data-theme="dark"] .dlbtn.fail{background:#3b1d1d;border-color:#7f1d1d;colo
 const $ = (s)=>document.querySelector(s);
 const STORE_KEY='qisas-sb-pos-v1';
 const LAST_KEY='qisas-sb-last-v1';
-let LIB=null, flat=[], cur=-1, curDur=0, speeds=[1,1.25,1.5,0.75,1.75,2], speedIdx=0;
+let LIB=null, flat=[], cur=-1, curDur=0, speeds=[0.75,1,1.25,1.5,1.75,2], speedIdx=1;
+try{ const sv=parseFloat(localStorage.getItem('qisas-sb-speed')); const si=speeds.indexOf(sv); if(si>=0) speedIdx=si; }catch(e){}
 function adur(){ const a=$('#audio'); return (isFinite(a.duration)&&a.duration>0)?a.duration:(curDur||0); }
 let positions = JSON.parse(localStorage.getItem(STORE_KEY)||'{}');
 
@@ -384,6 +403,9 @@ function playIdx(i){
   $('#tCur').textContent='0:00';
   $('#seek').value=0;
   a.playbackRate=speeds[speedIdx];
+  baseVol=(it.vol!=null?it.vol:1);
+  if(!fading) a.volume=baseVol;
+  setMediaSession(it);
   const start=positions[it.id]||0;
   a.addEventListener('loadedmetadata', function once(){
     a.removeEventListener('loadedmetadata', once);
@@ -448,8 +470,10 @@ $('#prevBtn').onclick=()=>{ const a=$('#audio'); if(a.currentTime>3){ a.currentT
 $('#nextBtn').onclick=()=>move(1);
 $('#speedBtn').onclick=()=>{
   speedIdx=(speedIdx+1)%speeds.length;
-  $('#audio').playbackRate=speeds[speedIdx];
-  $('#speedBtn').querySelector('.speedtag').textContent='×'+speeds[speedIdx];
+  const v=speeds[speedIdx];
+  $('#audio').playbackRate=v;
+  $('#speedBtn').querySelector('.speedtag').textContent='×'+v;
+  try{ localStorage.setItem('qisas-sb-speed', String(v)); }catch(e){}
 };
 window.addEventListener('beforeunload', savePos);
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) savePos(); });
@@ -458,6 +482,7 @@ fetch('./data/library.json').then(r=>r.json()).then(lib=>{
   LIB=lib;
   lib.sections.forEach(sec=>sec.items.forEach(it=>flat.push({...it, sectionKey:sec.name, sectionName:sec.name, speaker:sec.speaker})));
   render();
+  try{ buildResume(); }catch(e){}
   const last=localStorage.getItem(LAST_KEY);
   if(last){
     const i=flat.findIndex(x=>x.id===last);
@@ -723,6 +748,123 @@ async function openSheet(){
 }
 $('#dlmgrBtn').onclick=openSheet;
 initDownloads().then(()=>paintAllDl());
+
+
+/* ================= media session / sleep timer / resume card ================= */
+let baseVol=1, fading=false;
+function setMediaSession(it){
+  if(!('mediaSession' in navigator)) return;
+  try{
+    navigator.mediaSession.metadata=new MediaMetadata({
+      title: it.n+'. '+it.title,
+      artist: it.speaker||'',
+      album: it.sectionName||'',
+      artwork:[{src:'./icons/icon-512.png',sizes:'512x512',type:'image/png'},
+               {src:'./icons/icon-192.png',sizes:'192x192',type:'image/png'}]
+    });
+    const a=$('#audio');
+    const set=(k,fn)=>{ try{ navigator.mediaSession.setActionHandler(k,fn); }catch(e){} };
+    set('play',()=>a.play().catch(()=>{}));
+    set('pause',()=>a.pause());
+    set('seekbackward',(d)=>step(-(d&&d.seekOffset?d.seekOffset:10)));
+    set('seekforward',(d)=>step(d&&d.seekOffset?d.seekOffset:10));
+    set('previoustrack',()=>move(-1));
+    set('nexttrack',()=>move(1));
+  }catch(e){}
+}
+$('#audio').addEventListener('play',()=>{ if('mediaSession' in navigator) navigator.mediaSession.playbackState='playing'; });
+$('#audio').addEventListener('pause',()=>{ if('mediaSession' in navigator) navigator.mediaSession.playbackState='paused'; });
+
+let sleepEndAt=null, sleepMode=null, sleepInt=null;
+function sleepLabel(){
+  const b=$('#sleepLbl'); if(!b) return;
+  if(!sleepEndAt && sleepMode!=='end'){ b.textContent='مؤقت'; return; }
+  if(sleepMode==='end'){ b.textContent='آخر الحلقة'; return; }
+  const left=Math.max(0,Math.round((sleepEndAt-Date.now())/1000));
+  b.textContent=fmt(left);
+}
+function sleepClear(){
+  sleepEndAt=null; sleepMode=null;
+  if(sleepInt){ clearInterval(sleepInt); sleepInt=null; }
+  const m=$('#sleepMenu'); if(m) m.hidden=true;
+  sleepLabel();
+}
+function fadePause(){
+  const a=$('#audio'); fading=true;
+  let v=a.volume;
+  const id=setInterval(()=>{
+    v=Math.max(0,v-0.08);
+    a.volume=v;
+    if(v<=0){ clearInterval(id); a.pause(); fading=false; a.volume=baseVol; sleepClear(); }
+  },80);
+}
+function setSleep(min){
+  sleepClear();
+  if(min==='end'){ sleepMode='end'; sleepLabel(); return; }
+  sleepEndAt=Date.now()+min*60000; sleepMode='min';
+  sleepLabel();
+  sleepInt=setInterval(()=>{
+    sleepLabel();
+    if(Date.now()>=sleepEndAt){ sleepClear(); fadePause(); }
+  },1000);
+}
+function sleepMenu(){
+  let m=$('#sleepMenu');
+  if(!m){
+    m=document.createElement('div'); m.className='sleepmenu'; m.id='sleepMenu'; m.hidden=true;
+    document.body.appendChild(m);
+    const opts=[['15 د',15],['30 د',30],['45 د',45],['60 د',60],['آخر الحلقة','end']];
+    opts.forEach(([lab,val])=>{
+      const b=document.createElement('button'); b.textContent=lab;
+      b.onclick=()=>{ setSleep(val); m.hidden=true; };
+      m.appendChild(b);
+    });
+    const c=document.createElement('button'); c.className='cancel'; c.textContent='إلغاء';
+    c.onclick=()=>{ sleepClear(); m.hidden=true; };
+    m.appendChild(c);
+  }
+  return m;
+}
+$('#sleepBtn').onclick=(e)=>{
+  const m=sleepMenu();
+  if(!m.hidden){ m.hidden=true; return; }
+  const r=$('#sleepBtn').getBoundingClientRect();
+  m.hidden=false;
+  m.style.left=Math.max(8,Math.min(window.innerWidth-308,r.left-140))+'px';
+  m.style.top=Math.max(8,r.top-m.offsetHeight-10)+'px';
+};
+$('#audio').addEventListener('ended',()=>{ if(sleepMode==='end') sleepClear(); });
+
+/* ---- continue-listening card ---- */
+const RESUME_X='qisas-sb-resume-x';
+function hideResume(){ const r=$('#resume'); if(r){ r.hidden=true; } }
+function buildResume(){
+  const box=$('#resume'); if(!box) return;
+  let last=null; try{ last=localStorage.getItem(LAST_KEY); }catch(e){}
+  if(!last){ box.hidden=true; return; }
+  let dismissed=null; try{ dismissed=localStorage.getItem(RESUME_X); }catch(e){}
+  if(dismissed===last){ box.hidden=true; return; }
+  const i=flat.findIndex(x=>x.id===last);
+  if(i<0){ box.hidden=true; return; }
+  const it=flat[i];
+  const pos=positions[it.id]||0;
+  const dur=it.dur||0;
+  if(pos<30 || (dur && pos>dur-30)){ box.hidden=true; return; }
+  const pct=dur?Math.min(100,Math.round(pos/dur*100)):0;
+  box.innerHTML=`<div class="resumebox">
+    <div class="rt">
+      <div class="rn">${it.n}. ${it.title.replace(/</g,'&lt;')}</div>
+      <div class="rs">${it.sectionName} · وقفت عند ${fmt(pos)}</div>
+      <div class="rbar"><i style="width:${pct}%"></i></div>
+    </div>
+    <button class="go" id="resumeGo">كمّل</button>
+    <button class="x" id="resumeX" aria-label="إخفاء">×</button>
+  </div>`;
+  box.hidden=false;
+  $('#resumeGo').onclick=()=>{ playIdx(i); window.scrollTo({top:0,behavior:'smooth'}); };
+  $('#resumeX').onclick=()=>{ try{ localStorage.setItem(RESUME_X,it.id); }catch(e){} box.hidden=true; };
+}
+setInterval(()=>{ try{ buildResume(); }catch(e){} }, 15000);
 
 if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
 </script>

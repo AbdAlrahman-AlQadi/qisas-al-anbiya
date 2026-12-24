@@ -12,7 +12,11 @@
      "file": "audio/LI99lWP1zac.opus",
      "dur": 2782,
      "id": "LI99lWP1zac",
-     "size": 13589385
+     "size": 13589385,
+     "lufs": -15.2,
+     "tp": 3.6,
+     "gain": -3.8,
+     "vol": 0.6457
     },
     {
      "n": 2,
@@ -21,7 +25,11 @@
      "file": "audio/A6_y0HuwSQw.opus",
      "dur": 2763,
      "id": "A6_y0HuwSQw",
-     "size": 13643281
+     "size": 13643281,
+     "lufs": -14.6,
+     "tp": 4.3,
+     "gain": -4.4,
+     "vol": 0.6026
     },
     {
      "n": 3,
@@ -30,7 +38,11 @@
      "file": "audio/nqpVIANGU-o.opus",
      "dur": 1664,
      "id": "nqpVIANGU-o",
-     "size": 8089256
+     "size": 8089256,
+     "lufs": -15.1,
+     "tp": 4.9,
+     "gain": -3.9,
+     "vol": 0.6383
     },
     {
      "n": 4,
@@ -39,7 +51,11 @@
      "file": "audio/YdWK45slrqc.opus",
      "dur": 1473,
      "id": "YdWK45slrqc",
-     "size": 7114815
+     "size": 7114815,
+     "lufs": -14.6,
+     "tp": 4.7,
+     "gain": -4.4,
+     "vol": 0.6026
     },
     {
      "n": 5,
@@ -48,7 +64,11 @@
      "file": "audio/6SiKw-qQ6mk.opus",
      "dur": 3931,
      "id": "6SiKw-qQ6mk",
-     "size": 19061122
+     "size": 19061122,
+     "lufs": -18.9,
+     "tp": 2.8,
+     "gain": -0.1,
+     "vol": 0.9886
     },
     {
      "n": 6,
@@ -57,7 +77,11 @@
      "file": "audio/GLvr-pYGLOs.opus",
      "dur": 3655,
      "id": "GLvr-pYGLOs",
-     "size": 17690661
+     "size": 17690661,
+     "lufs": -17.5,
+     "tp": 3.4,
+     "gain": -1.5,
+     "vol": 0.8414
     },
     {
      "n": 7,
@@ -66,7 +90,11 @@
      "file": "audio/aliwSuClQRI.opus",
      "dur": 3806,
      "id": "aliwSuClQRI",
-     "size": 18390141
+     "size": 18390141,
+     "lufs": -20.1,
+     "tp": 1.9,
+     "gain": 0.0,
+     "vol": 1.0
     },
     {
      "n": 8,
@@ -75,7 +103,11 @@
      "file": "audio/dZ1EkPuj91w.opus",
      "dur": 3109,
      "id": "dZ1EkPuj91w",
-     "size": 14980562
+     "size": 14980562,
+     "lufs": -18.6,
+     "tp": 4.8,
+     "gain": -0.4,
+     "vol": 0.955
     },
     {
      "n": 9,
@@ -84,7 +116,11 @@
      "file": "audio/Tl1NmCYk1G4.opus",
      "dur": 3210,
      "id": "Tl1NmCYk1G4",
-     "size": 15458535
+     "size": 15458535,
+     "lufs": -16.3,
+     "tp": 6.1,
+     "gain": -2.7,
+     "vol": 0.7328
     },
     {
      "n": 10,
@@ -93,7 +129,11 @@
      "file": "audio/mvwhozvTKd8.opus",
      "dur": 3261,
      "id": "mvwhozvTKd8",
-     "size": 15679972
+     "size": 15679972,
+     "lufs": -22.0,
+     "tp": 1.7,
+     "gain": 0.0,
+     "vol": 1.0
     },
     {
      "n": 11,
@@ -102,7 +142,11 @@
      "file": "audio/SlBo6bmtuTI.opus",
      "dur": 3909,
      "id": "SlBo6bmtuTI",
-     "size": 19175200
+     "size": 19175200,
+     "lufs": -15.7,
+     "tp": 4.2,
+     "gain": -3.3,
+     "vol": 0.6839
     },
     {
      "n": 12,
@@ -111,7 +155,11 @@
      "file": "audio/GGFse7G6cAs.opus",
      "dur": 3991,
      "id": "GGFse7G6cAs",
-     "size": 19365817
+     "size": 19365817,
+     "lufs": -16.2,
+     "tp": 4.5,
+     "gain": -2.8,
+     "vol": 0.7244
     },
     {
      "n": 13,
@@ -120,7 +168,11 @@
      "file": "audio/3rzbyI2_cvc.opus",
      "dur": 3043,
      "id": "3rzbyI2_cvc",
-     "size": 15196188
+     "size": 15196188,
+     "lufs": -15.3,
+     "tp": 5.9,
+     "gain": -3.7,
+     "vol": 0.6531
     },
     {
      "n": 14,
@@ -129,7 +181,11 @@
      "file": "audio/7spRnIahHk4.opus",
      "dur": 4024,
      "id": "7spRnIahHk4",
-     "size": 19906516
+     "size": 19906516,
+     "lufs": -21.9,
+     "tp": 2.7,
+     "gain": 0.0,
+     "vol": 1.0
     },
     {
      "n": 15,
@@ -138,7 +194,11 @@
      "file": "audio/b7YVYhcQdfU.opus",
      "dur": 3933,
      "id": "b7YVYhcQdfU",
-     "size": 19504038
+     "size": 19504038,
+     "lufs": -22.2,
+     "tp": 3.4,
+     "gain": 0.0,
+     "vol": 1.0
     },
     {
      "n": 16,
@@ -147,7 +207,11 @@
      "file": "audio/Pt2EEsFtf5Y.opus",
      "dur": 2934,
      "id": "Pt2EEsFtf5Y",
-     "size": 14544237
+     "size": 14544237,
+     "lufs": -18.7,
+     "tp": 3.7,
+     "gain": -0.3,
+     "vol": 0.9661
     },
     {
      "n": 17,
@@ -156,7 +220,11 @@
      "file": "audio/EWvAT3HcUic.opus",
      "dur": 4334,
      "id": "EWvAT3HcUic",
-     "size": 21402464
+     "size": 21402464,
+     "lufs": -21.0,
+     "tp": 3.0,
+     "gain": 0.0,
+     "vol": 1.0
     },
     {
      "n": 18,
@@ -165,7 +233,11 @@
      "file": "audio/2XJ1102-9rg.opus",
      "dur": 3854,
      "id": "2XJ1102-9rg",
-     "size": 18726880
+     "size": 18726880,
+     "lufs": -22.2,
+     "tp": -0.2,
+     "gain": 0.0,
+     "vol": 1.0
     },
     {
      "n": 19,
@@ -174,7 +246,11 @@
      "file": "audio/XPql-o9tQ0s.opus",
      "dur": 3753,
      "id": "XPql-o9tQ0s",
-     "size": 18248112
+     "size": 18248112,
+     "lufs": -21.7,
+     "tp": 0.2,
+     "gain": 0.0,
+     "vol": 1.0
     },
     {
      "n": 20,
@@ -183,7 +259,11 @@
      "file": "audio/mbsTyEaQmJY.opus",
      "dur": 3641,
      "id": "mbsTyEaQmJY",
-     "size": 17649931
+     "size": 17649931,
+     "lufs": -20.5,
+     "tp": 2.8,
+     "gain": 0.0,
+     "vol": 1.0
     },
     {
      "n": 21,
@@ -192,7 +272,11 @@
      "file": "audio/3MF0xKJ2DWo.opus",
      "dur": 3295,
      "id": "3MF0xKJ2DWo",
-     "size": 16030859
+     "size": 16030859,
+     "lufs": -18.2,
+     "tp": 3.5,
+     "gain": -0.8,
+     "vol": 0.912
     },
     {
      "n": 22,
@@ -201,7 +285,11 @@
      "file": "audio/9SX9K1csx28.opus",
      "dur": 4246,
      "id": "9SX9K1csx28",
-     "size": 20607322
+     "size": 20607322,
+     "lufs": -20.1,
+     "tp": 3.4,
+     "gain": 0.0,
+     "vol": 1.0
     },
     {
      "n": 23,
@@ -210,7 +298,11 @@
      "file": "audio/TSkXmxSs-pA.opus",
      "dur": 4055,
      "id": "TSkXmxSs-pA",
-     "size": 19740010
+     "size": 19740010,
+     "lufs": -19.6,
+     "tp": 3.1,
+     "gain": 0.0,
+     "vol": 1.0
     },
     {
      "n": 24,
@@ -219,7 +311,11 @@
      "file": "audio/ySswp1_bn4A.opus",
      "dur": 4277,
      "id": "ySswp1_bn4A",
-     "size": 21320306
+     "size": 21320306,
+     "lufs": -15.4,
+     "tp": 6.0,
+     "gain": -3.6,
+     "vol": 0.6607
     },
     {
      "n": 25,
@@ -228,7 +324,11 @@
      "file": "audio/ZrcxE10HVoQ.opus",
      "dur": 3786,
      "id": "ZrcxE10HVoQ",
-     "size": 18932758
+     "size": 18932758,
+     "lufs": -18.2,
+     "tp": 5.6,
+     "gain": -0.8,
+     "vol": 0.912
     },
     {
      "n": 26,
@@ -237,7 +337,11 @@
      "file": "audio/k8CLspkQSEk.opus",
      "dur": 3642,
      "id": "k8CLspkQSEk",
-     "size": 17868639
+     "size": 17868639,
+     "lufs": -15.4,
+     "tp": 5.1,
+     "gain": -3.6,
+     "vol": 0.6607
     }
    ]
   },
@@ -252,7 +356,11 @@
      "file": "audio/pB7uZzu2dLI.opus",
      "dur": 1163,
      "id": "pB7uZzu2dLI",
-     "size": 6678086
+     "size": 6678086,
+     "lufs": -18.9,
+     "tp": 0.9,
+     "gain": -0.1,
+     "vol": 0.9886
     },
     {
      "n": 2,
@@ -261,7 +369,11 @@
      "file": "audio/8UTKSiLnL7o.opus",
      "dur": 1257,
      "id": "8UTKSiLnL7o",
-     "size": 7487973
+     "size": 7487973,
+     "lufs": -17.5,
+     "tp": 2.7,
+     "gain": -1.5,
+     "vol": 0.8414
     },
     {
      "n": 3,
@@ -270,7 +382,11 @@
      "file": "audio/MLuVgXMFAJs.opus",
      "dur": 1244,
      "id": "MLuVgXMFAJs",
-     "size": 7367889
+     "size": 7367889,
+     "lufs": -16.1,
+     "tp": 2.5,
+     "gain": -2.9,
+     "vol": 0.7161
     },
     {
      "n": 4,
@@ -279,7 +395,11 @@
      "file": "audio/8fAUzFl5eRI.opus",
      "dur": 1338,
      "id": "8fAUzFl5eRI",
-     "size": 7963696
+     "size": 7963696,
+     "lufs": -17.9,
+     "tp": 2.4,
+     "gain": -1.1,
+     "vol": 0.881
     },
     {
      "n": 5,
@@ -288,7 +408,11 @@
      "file": "audio/8HOQIKt3uUQ.opus",
      "dur": 1597,
      "id": "8HOQIKt3uUQ",
-     "size": 9434259
+     "size": 9434259,
+     "lufs": -16.8,
+     "tp": 2.3,
+     "gain": -2.2,
+     "vol": 0.7762
     },
     {
      "n": 6,
@@ -297,7 +421,11 @@
      "file": "audio/JifgWr2Xo0M.opus",
      "dur": 1511,
      "id": "JifgWr2Xo0M",
-     "size": 8926576
+     "size": 8926576,
+     "lufs": -16.6,
+     "tp": 2.3,
+     "gain": -2.4,
+     "vol": 0.7586
     },
     {
      "n": 7,
@@ -306,7 +434,11 @@
      "file": "audio/RJpQo78JvT8.opus",
      "dur": 1451,
      "id": "RJpQo78JvT8",
-     "size": 8643707
+     "size": 8643707,
+     "lufs": -16.5,
+     "tp": 2.2,
+     "gain": -2.5,
+     "vol": 0.7499
     },
     {
      "n": 8,
@@ -315,7 +447,11 @@
      "file": "audio/DdPCewixmUk.opus",
      "dur": 1639,
      "id": "DdPCewixmUk",
-     "size": 8322547
+     "size": 8322547,
+     "lufs": -16.9,
+     "tp": 2.4,
+     "gain": -2.1,
+     "vol": 0.7852
     },
     {
      "n": 9,
@@ -324,7 +460,11 @@
      "file": "audio/AS0SIybXFGg.opus",
      "dur": 1283,
      "id": "AS0SIybXFGg",
-     "size": 6458662
+     "size": 6458662,
+     "lufs": -16.3,
+     "tp": 2.2,
+     "gain": -2.7,
+     "vol": 0.7328
     },
     {
      "n": 10,
@@ -333,7 +473,11 @@
      "file": "audio/ZBYdoe5fNa4.opus",
      "dur": 1242,
      "id": "ZBYdoe5fNa4",
-     "size": 6289559
+     "size": 6289559,
+     "lufs": -16.4,
+     "tp": 2.5,
+     "gain": -2.6,
+     "vol": 0.7413
     },
     {
      "n": 11,
@@ -342,7 +486,11 @@
      "file": "audio/I1dUAtzk5gM.opus",
      "dur": 1228,
      "id": "I1dUAtzk5gM",
-     "size": 6189793
+     "size": 6189793,
+     "lufs": -16.7,
+     "tp": 2.5,
+     "gain": -2.3,
+     "vol": 0.7674
     },
     {
      "n": 12,
@@ -351,7 +499,11 @@
      "file": "audio/FTPhkGxAA3g.opus",
      "dur": 1211,
      "id": "FTPhkGxAA3g",
-     "size": 6100977
+     "size": 6100977,
+     "lufs": -16.5,
+     "tp": 2.4,
+     "gain": -2.5,
+     "vol": 0.7499
     },
     {
      "n": 13,
@@ -360,7 +512,11 @@
      "file": "audio/LZzTxnKPo5w.opus",
      "dur": 1273,
      "id": "LZzTxnKPo5w",
-     "size": 6424259
+     "size": 6424259,
+     "lufs": -16.5,
+     "tp": 2.4,
+     "gain": -2.5,
+     "vol": 0.7499
     },
     {
      "n": 14,
@@ -369,7 +525,11 @@
      "file": "audio/6AuGZgzuUd0.opus",
      "dur": 1187,
      "id": "6AuGZgzuUd0",
-     "size": 6009751
+     "size": 6009751,
+     "lufs": -16.4,
+     "tp": 2.3,
+     "gain": -2.6,
+     "vol": 0.7413
     },
     {
      "n": 15,
@@ -378,7 +538,11 @@
      "file": "audio/mbmCUY8iaJA.opus",
      "dur": 1328,
      "id": "mbmCUY8iaJA",
-     "size": 6667893
+     "size": 6667893,
+     "lufs": -16.5,
+     "tp": 2.6,
+     "gain": -2.5,
+     "vol": 0.7499
     },
     {
      "n": 16,
@@ -387,7 +551,11 @@
      "file": "audio/N8CUpZr8SHk.opus",
      "dur": 1251,
      "id": "N8CUpZr8SHk",
-     "size": 6295836
+     "size": 6295836,
+     "lufs": -16.5,
+     "tp": 2.3,
+     "gain": -2.5,
+     "vol": 0.7499
     },
     {
      "n": 17,
@@ -396,7 +564,11 @@
      "file": "audio/VQpvw49HG0Q.opus",
      "dur": 1241,
      "id": "VQpvw49HG0Q",
-     "size": 6170998
+     "size": 6170998,
+     "lufs": -16.3,
+     "tp": 2.2,
+     "gain": -2.7,
+     "vol": 0.7328
     },
     {
      "n": 18,
@@ -405,7 +577,11 @@
      "file": "audio/K2KHCxpGJ1s.opus",
      "dur": 1369,
      "id": "K2KHCxpGJ1s",
-     "size": 6938293
+     "size": 6938293,
+     "lufs": -16.7,
+     "tp": 2.5,
+     "gain": -2.3,
+     "vol": 0.7674
     },
     {
      "n": 19,
@@ -414,7 +590,11 @@
      "file": "audio/wVd6CdWhwhM.opus",
      "dur": 1098,
      "id": "wVd6CdWhwhM",
-     "size": 5576236
+     "size": 5576236,
+     "lufs": -16.3,
+     "tp": 2.3,
+     "gain": -2.7,
+     "vol": 0.7328
     },
     {
      "n": 20,
@@ -423,7 +603,11 @@
      "file": "audio/k4nk2i6PEQo.opus",
      "dur": 1197,
      "id": "k4nk2i6PEQo",
-     "size": 6049591
+     "size": 6049591,
+     "lufs": -16.5,
+     "tp": 2.4,
+     "gain": -2.5,
+     "vol": 0.7499
     },
     {
      "n": 21,
@@ -432,7 +616,11 @@
      "file": "audio/SmyDB6MxvjM.opus",
      "dur": 1323,
      "id": "SmyDB6MxvjM",
-     "size": 6594647
+     "size": 6594647,
+     "lufs": -16.3,
+     "tp": 2.3,
+     "gain": -2.7,
+     "vol": 0.7328
     },
     {
      "n": 22,
@@ -441,7 +629,11 @@
      "file": "audio/Yfxzxd25s_s.opus",
      "dur": 1236,
      "id": "Yfxzxd25s_s",
-     "size": 6185392
+     "size": 6185392,
+     "lufs": -16.3,
+     "tp": 2.2,
+     "gain": -2.7,
+     "vol": 0.7328
     },
     {
      "n": 23,
@@ -450,7 +642,11 @@
      "file": "audio/iWLabR0VJqE.opus",
      "dur": 1253,
      "id": "iWLabR0VJqE",
-     "size": 6280521
+     "size": 6280521,
+     "lufs": -16.2,
+     "tp": 2.2,
+     "gain": -2.8,
+     "vol": 0.7244
     },
     {
      "n": 24,
@@ -459,7 +655,11 @@
      "file": "audio/bmIRaxIlGj4.opus",
      "dur": 1197,
      "id": "bmIRaxIlGj4",
-     "size": 5996103
+     "size": 5996103,
+     "lufs": -16.2,
+     "tp": 2.2,
+     "gain": -2.8,
+     "vol": 0.7244
     },
     {
      "n": 25,
@@ -468,7 +668,11 @@
      "file": "audio/PK91XcehU8I.opus",
      "dur": 1335,
      "id": "PK91XcehU8I",
-     "size": 6713605
+     "size": 6713605,
+     "lufs": -16.2,
+     "tp": 2.3,
+     "gain": -2.8,
+     "vol": 0.7244
     },
     {
      "n": 26,
@@ -477,7 +681,11 @@
      "file": "audio/-7Dvnyg8q3k.opus",
      "dur": 1256,
      "id": "-7Dvnyg8q3k",
-     "size": 6290746
+     "size": 6290746,
+     "lufs": -16.2,
+     "tp": 2.2,
+     "gain": -2.8,
+     "vol": 0.7244
     },
     {
      "n": 27,
@@ -486,7 +694,11 @@
      "file": "audio/QK2gqqETvDw.opus",
      "dur": 1335,
      "id": "QK2gqqETvDw",
-     "size": 6724683
+     "size": 6724683,
+     "lufs": -16.4,
+     "tp": 2.4,
+     "gain": -2.6,
+     "vol": 0.7413
     },
     {
      "n": 28,
@@ -495,7 +707,11 @@
      "file": "audio/6zifF1cJJkU.opus",
      "dur": 1410,
      "id": "6zifF1cJJkU",
-     "size": 7107271
+     "size": 7107271,
+     "lufs": -16.4,
+     "tp": 2.5,
+     "gain": -2.6,
+     "vol": 0.7413
     },
     {
      "n": 29,
@@ -504,7 +720,11 @@
      "file": "audio/G41XJo_Z-OM.opus",
      "dur": 1447,
      "id": "G41XJo_Z-OM",
-     "size": 7479713
+     "size": 7479713,
+     "lufs": -16.7,
+     "tp": 3.2,
+     "gain": -2.3,
+     "vol": 0.7674
     },
     {
      "n": 30,
@@ -513,7 +733,11 @@
      "file": "audio/UQ3eIbiij5g.opus",
      "dur": 1579,
      "id": "UQ3eIbiij5g",
-     "size": 7949605
+     "size": 7949605,
+     "lufs": -16.7,
+     "tp": 3.0,
+     "gain": -2.3,
+     "vol": 0.7674
     },
     {
      "n": 31,
@@ -522,7 +746,11 @@
      "file": "audio/euSfGzg0MFo.opus",
      "dur": 1625,
      "id": "euSfGzg0MFo",
-     "size": 8291103
+     "size": 8291103,
+     "lufs": -16.2,
+     "tp": 2.9,
+     "gain": -2.8,
+     "vol": 0.7244
     },
     {
      "n": 32,
@@ -531,7 +759,11 @@
      "file": "audio/Aw4FLH5c6dM.opus",
      "dur": 1812,
      "id": "Aw4FLH5c6dM",
-     "size": 9202643
+     "size": 9202643,
+     "lufs": -16.3,
+     "tp": 3.3,
+     "gain": -2.7,
+     "vol": 0.7328
     },
     {
      "n": 33,
@@ -540,7 +772,11 @@
      "file": "audio/sIRAxluOYEk.opus",
      "dur": 1427,
      "id": "sIRAxluOYEk",
-     "size": 7252926
+     "size": 7252926,
+     "lufs": -16.5,
+     "tp": 2.9,
+     "gain": -2.5,
+     "vol": 0.7499
     },
     {
      "n": 34,
@@ -549,7 +785,11 @@
      "file": "audio/WDsBN-AimRY.opus",
      "dur": 1704,
      "id": "WDsBN-AimRY",
-     "size": 8618729
+     "size": 8618729,
+     "lufs": -16.8,
+     "tp": 2.9,
+     "gain": -2.2,
+     "vol": 0.7762
     },
     {
      "n": 35,
@@ -558,7 +798,11 @@
      "file": "audio/l4Z36KvRBus.opus",
      "dur": 1659,
      "id": "l4Z36KvRBus",
-     "size": 8562826
+     "size": 8562826,
+     "lufs": -16.9,
+     "tp": 2.9,
+     "gain": -2.1,
+     "vol": 0.7852
     },
     {
      "n": 36,
@@ -567,7 +811,11 @@
      "file": "audio/ct3azvIgxGU.opus",
      "dur": 1393,
      "id": "ct3azvIgxGU",
-     "size": 7244807
+     "size": 7244807,
+     "lufs": -16.7,
+     "tp": 2.9,
+     "gain": -2.3,
+     "vol": 0.7674
     },
     {
      "n": 37,
@@ -576,7 +824,11 @@
      "file": "audio/8Nhwxt26QqQ.opus",
      "dur": 1720,
      "id": "8Nhwxt26QqQ",
-     "size": 8593834
+     "size": 8593834,
+     "lufs": -16.2,
+     "tp": 3.0,
+     "gain": -2.8,
+     "vol": 0.7244
     },
     {
      "n": 38,
@@ -585,7 +837,11 @@
      "file": "audio/DvII6sqUP3Q.opus",
      "dur": 1373,
      "id": "DvII6sqUP3Q",
-     "size": 7124056
+     "size": 7124056,
+     "lufs": -17.6,
+     "tp": 2.9,
+     "gain": -1.4,
+     "vol": 0.8511
     },
     {
      "n": 39,
@@ -594,7 +850,11 @@
      "file": "audio/3PAxnK3fids.opus",
      "dur": 1542,
      "id": "3PAxnK3fids",
-     "size": 7828115
+     "size": 7828115,
+     "lufs": -16.1,
+     "tp": 2.9,
+     "gain": -2.9,
+     "vol": 0.7161
     },
     {
      "n": 40,
@@ -603,7 +863,11 @@
      "file": "audio/xE6xA4kWllk.opus",
      "dur": 1574,
      "id": "xE6xA4kWllk",
-     "size": 7804566
+     "size": 7804566,
+     "lufs": -16.2,
+     "tp": 2.9,
+     "gain": -2.8,
+     "vol": 0.7244
     },
     {
      "n": 41,
@@ -612,7 +876,11 @@
      "file": "audio/qYTany6MxlU.opus",
      "dur": 1538,
      "id": "qYTany6MxlU",
-     "size": 7825446
+     "size": 7825446,
+     "lufs": -16.4,
+     "tp": 2.9,
+     "gain": -2.6,
+     "vol": 0.7413
     },
     {
      "n": 42,
@@ -621,7 +889,11 @@
      "file": "audio/TxRZ6yr-Lsg.opus",
      "dur": 1398,
      "id": "TxRZ6yr-Lsg",
-     "size": 7116227
+     "size": 7116227,
+     "lufs": -16.1,
+     "tp": 3.3,
+     "gain": -2.9,
+     "vol": 0.7161
     },
     {
      "n": 43,
@@ -630,7 +902,11 @@
      "file": "audio/i6L3QBHfkKI.opus",
      "dur": 1311,
      "id": "i6L3QBHfkKI",
-     "size": 6680347
+     "size": 6680347,
+     "lufs": -16.1,
+     "tp": 3.1,
+     "gain": -2.9,
+     "vol": 0.7161
     },
     {
      "n": 44,
@@ -639,7 +915,11 @@
      "file": "audio/KqSL3jT8v-E.opus",
      "dur": 1701,
      "id": "KqSL3jT8v-E",
-     "size": 8713030
+     "size": 8713030,
+     "lufs": -16.4,
+     "tp": 2.9,
+     "gain": -2.6,
+     "vol": 0.7413
     },
     {
      "n": 45,
@@ -648,7 +928,11 @@
      "file": "audio/i6EPYGZUwts.opus",
      "dur": 1677,
      "id": "i6EPYGZUwts",
-     "size": 8548919
+     "size": 8548919,
+     "lufs": -16.2,
+     "tp": 2.9,
+     "gain": -2.8,
+     "vol": 0.7244
     },
     {
      "n": 46,
@@ -657,7 +941,11 @@
      "file": "audio/3H5y-3o6FRg.opus",
      "dur": 1530,
      "id": "3H5y-3o6FRg",
-     "size": 7825597
+     "size": 7825597,
+     "lufs": -16.0,
+     "tp": 2.9,
+     "gain": -3.0,
+     "vol": 0.7079
     },
     {
      "n": 47,
@@ -666,7 +954,11 @@
      "file": "audio/lHcwOzXkyz8.opus",
      "dur": 1724,
      "id": "lHcwOzXkyz8",
-     "size": 8971271
+     "size": 8971271,
+     "lufs": -16.3,
+     "tp": 3.2,
+     "gain": -2.7,
+     "vol": 0.7328
     },
     {
      "n": 48,
@@ -675,7 +967,11 @@
      "file": "audio/MmJ2_wLQPWA.opus",
      "dur": 1647,
      "id": "MmJ2_wLQPWA",
-     "size": 8490530
+     "size": 8490530,
+     "lufs": -16.2,
+     "tp": 2.9,
+     "gain": -2.8,
+     "vol": 0.7244
     },
     {
      "n": 49,
@@ -684,7 +980,11 @@
      "file": "audio/Kc65AdTo7ts.opus",
      "dur": 1733,
      "id": "Kc65AdTo7ts",
-     "size": 8917638
+     "size": 8917638,
+     "lufs": -16.3,
+     "tp": 2.7,
+     "gain": -2.7,
+     "vol": 0.7328
     },
     {
      "n": 50,
@@ -693,7 +993,11 @@
      "file": "audio/xMclbqWQSfg.opus",
      "dur": 1933,
      "id": "xMclbqWQSfg",
-     "size": 9993153
+     "size": 9993153,
+     "lufs": -16.4,
+     "tp": 3.0,
+     "gain": -2.6,
+     "vol": 0.7413
     },
     {
      "n": 51,
@@ -702,7 +1006,11 @@
      "file": "audio/uy7yrFsgDIM.opus",
      "dur": 1653,
      "id": "uy7yrFsgDIM",
-     "size": 8616953
+     "size": 8616953,
+     "lufs": -16.4,
+     "tp": 3.0,
+     "gain": -2.6,
+     "vol": 0.7413
     },
     {
      "n": 52,
@@ -711,7 +1019,11 @@
      "file": "audio/6rfb7-oLjuA.opus",
      "dur": 1395,
      "id": "6rfb7-oLjuA",
-     "size": 7197721
+     "size": 7197721,
+     "lufs": -15.9,
+     "tp": 3.0,
+     "gain": -3.1,
+     "vol": 0.6998
     },
     {
      "n": 53,
@@ -720,7 +1032,11 @@
      "file": "audio/HUfl5dhhxV4.opus",
      "dur": 1693,
      "id": "HUfl5dhhxV4",
-     "size": 8770148
+     "size": 8770148,
+     "lufs": -16.3,
+     "tp": 3.0,
+     "gain": -2.7,
+     "vol": 0.7328
     },
     {
      "n": 54,
@@ -729,7 +1045,11 @@
      "file": "audio/8124Ia5KtI8.opus",
      "dur": 1739,
      "id": "8124Ia5KtI8",
-     "size": 8956397
+     "size": 8956397,
+     "lufs": -16.2,
+     "tp": 3.0,
+     "gain": -2.8,
+     "vol": 0.7244
     }
    ],
    "groups": [
@@ -754,7 +1074,11 @@
      "file": "audio/pekXxazOgsg.opus",
      "dur": 2154,
      "id": "pekXxazOgsg",
-     "size": 10689105
+     "size": 10689105,
+     "lufs": -17.4,
+     "tp": 2.5,
+     "gain": -1.6,
+     "vol": 0.8318
     },
     {
      "n": 2,
@@ -763,7 +1087,11 @@
      "file": "audio/xrtXvmyHxEA.opus",
      "dur": 2361,
      "id": "xrtXvmyHxEA",
-     "size": 11767088
+     "size": 11767088,
+     "lufs": -17.2,
+     "tp": 2.5,
+     "gain": -1.8,
+     "vol": 0.8128
     },
     {
      "n": 3,
@@ -773,7 +1101,8 @@
      "dur": 123,
      "id": "SGVaXPc__g0",
      "size": null,
-     "pending": true
+     "pending": true,
+     "vol": 1.0
     }
    ]
   }
