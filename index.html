@@ -328,7 +328,7 @@ function norm(x){
 function render(){
   const app=$('#app'); app.innerHTML='';
   const q=norm(Q);
-  let idx=0, shown=0;
+  let shown=0;
   LIB.sections.forEach((sec,si)=>{
     const vis=sec.items.map(it=> !q || norm(it.title).includes(q));
     const secShown=vis.filter(Boolean).length;
@@ -363,10 +363,9 @@ function render(){
         }
         return;
       }
-      const myIdx=idx++;
       if(!vis[ii]) return;
       shown++;
-      const li=document.createElement('li'); li.className='item'; li.dataset.idx=myIdx;
+      const li=document.createElement('li'); li.className='item'; li.dataset.id=it.id;
       const pos=positions[it.id]||0;
       li.innerHTML=`<span class="num">${it.n}</span>
         <span class="meta"><span class="t"></span>
@@ -374,7 +373,7 @@ function render(){
         <button class="pb" aria-label="تشغيل"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
         <button class="dlbtn${dlCls(it.id)}" data-dl="${it.id}" aria-label="تحميل الحلقة" title="تحميل للسمع بدون نت">${dlTxt(it.id)}</button>`;
       li.querySelector('.t').textContent=it.title;
-      li.addEventListener('click',()=>playIdx(myIdx));
+      li.addEventListener('click',()=>playId(it.id));
       ul.appendChild(li);
     });
     s.appendChild(ul); app.appendChild(s);
@@ -389,7 +388,8 @@ function render(){
     ab.innerHTML='<h3>عن التطبيق</h3>'+LIB.about.lines.map(x=>`<p>${x}</p>`).join('');
     app.appendChild(ab);
   }
-  document.querySelectorAll('li.item').forEach(li=>li.classList.toggle('playing', +li.dataset.idx===cur));
+  const playingId=(cur>=0 && flat[cur])?flat[cur].id:null;
+  document.querySelectorAll('li.item').forEach(li=>li.classList.toggle('playing', li.dataset.id===playingId));
   const qc=$('#qcount');
   if(q && shown>0){ qc.textContent=plural(shown); qc.hidden=false; }
   else { qc.hidden=true; qc.textContent=''; }
@@ -411,6 +411,13 @@ function applyQ(){ Q=qEl.value; $('#qclear').hidden=!Q; render(); }
 qEl.addEventListener('input',applyQ);
 qEl.addEventListener('keydown',e=>{ if(e.key==='Escape'){ qEl.value=''; applyQ(); } });
 $('#qclear').onclick=()=>{ qEl.value=''; applyQ(); qEl.focus(); };
+const IDX=new Map();
+function rebuildIdx(){ IDX.clear(); flat.forEach((x,i)=>IDX.set(x.id,i)); }
+function playId(id){
+  const i=IDX.get(id);
+  if(i==null||i<0) return;
+  playIdx(i);
+}
 function playIdx(i){
   if(i<0||i>=flat.length) return;
   savePos();
@@ -440,7 +447,7 @@ function playIdx(i){
   $('#player').classList.add('show');
   $('#pTitle').textContent = `${it.n}. ${it.title}`;
   $('#pSub').textContent = it.sectionName + (it.speaker?` — ${it.speaker}`:'');
-  document.querySelectorAll('li.item').forEach(li=>li.classList.toggle('playing', +li.dataset.idx===i));
+  document.querySelectorAll('li.item').forEach(li=>li.classList.toggle('playing', li.dataset.id===it.id));
   try{ localStorage.setItem(LAST_KEY, it.id); }catch(e){}
 }
 $('#audio').addEventListener('timeupdate',()=>{
@@ -463,7 +470,7 @@ $('#audio').addEventListener('ended',()=>{
 $('#audio').addEventListener('error',()=>{ $('#pSub').textContent='تعذّر تشغيل الملف'; });
 $('#playBtn').onclick=()=>{
   const a=$('#audio');
-  if(cur<0){ playIdx(0); return; }
+  if(cur<0){ if(flat[0]) playId(flat[0].id); return; }
   if(a.paused) a.play(); else a.pause();
 };
 $('#seek').addEventListener('input',()=>{
@@ -500,6 +507,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden) savePos()
 fetch('./data/library.json').then(r=>r.json()).then(lib=>{
   LIB=lib;
   lib.sections.forEach(sec=>sec.items.forEach(it=>flat.push({...it, sectionKey:sec.name, sectionName:sec.name, speaker:sec.speaker})));
+  rebuildIdx();
   render();
   try{ buildResume(); }catch(e){}
   const last=localStorage.getItem(LAST_KEY);
@@ -512,7 +520,7 @@ fetch('./data/library.json').then(r=>r.json()).then(lib=>{
       $('#pSub').textContent=it.sectionName+(it.speaker?` — ${it.speaker}`:'');
       $('#tDur').textContent=fmt(it.dur);
       const p=positions[it.id]||0; if(p>0){ $('#tCur').textContent=fmt(p); $('#seek').value=Math.round((p/it.dur)*1000); }
-      document.querySelectorAll('li.item').forEach(li=>li.classList.toggle('playing', +li.dataset.idx===i));
+      document.querySelectorAll('li.item').forEach(li=>li.classList.toggle('playing', li.dataset.id===it.id));
     }
   }
 }).catch(()=>{ $('#app').innerHTML='<p style="padding:20px;text-align:center;color:#888">تعذّر تحميل قائمة الحلقات</p>'; });
@@ -577,12 +585,14 @@ function tx(store,mode,fn){
     t.onabort=()=>rej(t.error||new Error('abort'));
   }));
 }
+let idbLock=Promise.resolve();
+function ser(fn){ const p=idbLock.then(fn,fn); idbLock=p.then(()=>{},()=>{}); return p; }
 const dlAll  = ()=>tx(STORE,'readonly',o=>o.getAll()).then(r=>r||[]);
 const dlGet  = id=>tx(STORE,'readonly',o=>o.get(id)).then(r=>r||null);
-const dlPut  = rec=>tx(STORE,'readwrite',o=>o.put(rec));
-const dlDel  = id=>tx(STORE,'readwrite',o=>o.delete(id));
-const dlClear= ()=>tx(STORE,'readwrite',o=>o.clear());
-const metaSet=(k,v)=>tx(META,'readwrite',o=>o.put({k,v}));
+const dlPut  = rec=>ser(()=>tx(STORE,'readwrite',o=>o.put(rec)));
+const dlDel  = id=>ser(()=>tx(STORE,'readwrite',o=>o.delete(id)));
+const dlClear= ()=>ser(()=>tx(STORE,'readwrite',o=>o.clear()));
+const metaSet=(k,v)=>ser(()=>tx(META,'readwrite',o=>o.put({k,v})));
 const metaGet=k=>tx(META,'readonly',o=>o.get(k)).then(r=>r?r.v:null);
 
 async function initDownloads(){
@@ -592,6 +602,20 @@ async function initDownloads(){
     const rows=await dlAll();
     dlIndex=new Set(rows.map(r=>r.id));
   }catch(e){ console.warn('IndexedDB unavailable',e); }
+}
+function idbReason(e){
+  const n=(e&&e.name)||'';
+  if(n==='QuotaExceededError') return 'المساحة خلصت (QuotaExceededError)';
+  if(n==='AbortError') return 'التخزين اتقفل قبل ما يخلص (AbortError)';
+  if(n==='DataCloneError') return 'الملف مش قابل للحفظ (DataCloneError)';
+  if(n==='InvalidStateError'||n==='UnknownError') return 'التخزين في حالة غير متوقعة ('+n+')';
+  return (e&&(e.message||n))||'فشل التخزين';
+}
+function netReason(e){
+  const n=(e&&e.name)||'';
+  if(n==='AbortError') return 'التحميل اتلغى (AbortError)';
+  if(n==='TypeError') return 'الشبكة قطعت التحميل (TypeError)';
+  return (e&&(e.message||n))||'خطأ غير معروف';
 }
 function fmtBytes(b){
   if(!b||b<0) return '0 بايت';
@@ -666,7 +690,7 @@ async function download(it){
   }
   if(!blob){
     dlFail[it.id]=true;
-    const why=(err&&(err.message||err.name))||'خطأ غير معروف';
+    const why=netReason(err);
     dlErr[it.id]=why;
     try{ console.warn('download failed', it.file, why); }catch(e){}
     if(err && (err.name==='QuotaExceededError' || err.code===22)){
@@ -677,18 +701,22 @@ async function download(it){
     }
     return false;
   }
-  try{
-    await dlPut({id:it.id,blob,size:blob.size,title:it.title,n:it.n,section:it.sectionKey,ts:Date.now()});
-  }catch(e){
+  const rec={id:it.id,blob,size:blob.size,title:it.title,n:it.n,section:it.sectionKey,ts:Date.now()};
+  let putErr=null;
+  for(let attempt=1;attempt<=2;attempt++){
+    try{ await dlPut(rec); putErr=null; break; }
+    catch(e){ putErr=e; if(attempt===1) await new Promise(r=>setTimeout(r,400)); }
+  }
+  if(putErr){
+    delete dlProgress[it.id];
     dlFail[it.id]=true;
-    const why=(e&&(e.message||e.name))||'فشل التخزين';
+    const why=idbReason(putErr);
     dlErr[it.id]=why;
-    try{ console.warn('idb put failed', it.id, why); }catch(_){}
-    if(e && (e.name==='QuotaExceededError' || e.code===22)){
-      quotaHit=true; toast('المساحة على الجهاز خلصت — امسح بعض التحميلات');
-    } else {
-      toast('تعذّر حفظ «'+it.title+'» على الجهاز — '+why);
-    }
+    try{ console.warn('idb put failed', it.id, (putErr&&putErr.name), (putErr&&putErr.message)); }catch(_){}
+    try{ await dlDel(it.id); }catch(_){}
+    if(putErr && (putErr.name==='QuotaExceededError' || putErr.code===22)) quotaHit=true;
+    toast('تعذّر حفظ «'+it.title+'» — '+why+' — اضغط ↻ للمحاولة');
+    paintDl(it.id);
     return false;
   }
   dlIndex.add(it.id); delete dlProgress[it.id]; delete dlFail[it.id]; delete dlErr[it.id]; paintDl(it.id);
@@ -701,7 +729,8 @@ async function downloadSection(si){
   quotaHit=false; bulk={done:0,total:todo.length};
   bar(true,'جاري التحميل — 0 من '+bulk.total);
   for(const it of todo){
-    await download(it);
+    try{ await download(it); }
+    catch(e){ delete dlProgress[it.id]; dlFail[it.id]=true; dlErr[it.id]=(e&&e.name)||'خطأ'; paintDl(it.id); }
     bulk.done++; bar(true,'جاري التحميل — '+bulk.done+' من '+bulk.total);
     if(quotaHit) break;
   }
@@ -727,7 +756,7 @@ document.addEventListener('click',e=>{
   if(d){ e.stopPropagation(); e.preventDefault();
     const id=d.dataset.dl;
     const it=flat.find(x=>x.id===id);
-    if(it){ delete dlFail[id]; download(it); }
+    if(it){ delete dlFail[id]; download(it).catch(e=>{ delete dlProgress[id]; dlFail[id]=true; dlErr[id]=(e&&e.name)||'خطأ'; paintDl(id); toast('تعذّر حفظ «'+it.title+'» — '+idbReason(e)); }); }
     return;
   }
   const s2=e.target.closest && e.target.closest('.dlsec');
@@ -881,6 +910,8 @@ $('#audio').addEventListener('ended',()=>{ if(sleepMode==='end') sleepClear(); }
 /* ---- continue-listening card ---- */
 const RESUME_X='qisas-sb-resume-x';
 function hideResume(){ const r=$('#resume'); if(r){ r.hidden=true; } }
+const RESUME_MIN_SEC=30;      // يظهر الكارت بعد ٣٠ ثانية استماع على الأقل
+const RESUME_MAX_FRAC=0.9;    // ويختفي في آخر ١٠٪ من الحلقة
 function buildResume(){
   const box=$('#resume'); if(!box) return;
   let last=null; try{ last=localStorage.getItem(LAST_KEY); }catch(e){}
@@ -892,7 +923,7 @@ function buildResume(){
   const it=flat[i];
   const pos=positions[it.id]||0;
   const dur=it.dur||0;
-  if(pos<30 || (dur && pos>dur-30)){ box.hidden=true; return; }
+  if(pos<RESUME_MIN_SEC || (dur && pos>dur*RESUME_MAX_FRAC)){ box.hidden=true; return; }
   const pct=dur?Math.min(100,Math.round(pos/dur*100)):0;
   box.innerHTML=`<div class="resumebox">
     <div class="rt">
@@ -904,7 +935,7 @@ function buildResume(){
     <button class="x" id="resumeX" aria-label="إخفاء">×</button>
   </div>`;
   box.hidden=false;
-  $('#resumeGo').onclick=()=>{ playIdx(i); window.scrollTo({top:0,behavior:'smooth'}); };
+  $('#resumeGo').onclick=()=>{ playId(it.id); window.scrollTo({top:0,behavior:'smooth'}); };
   $('#resumeX').onclick=()=>{ try{ localStorage.setItem(RESUME_X,it.id); }catch(e){} box.hidden=true; };
 }
 setInterval(()=>{ try{ buildResume(); }catch(e){} }, 15000);
