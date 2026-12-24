@@ -436,7 +436,8 @@ function playIdx(i){
   a.addEventListener('loadedmetadata', function once(){
     a.removeEventListener('loadedmetadata', once);
     try{
-      if(start>0 && isFinite(a.duration) && a.duration>0 && start < a.duration-5) a.currentTime=start;
+      const d=a.duration;   // Ogg/Opus often reports Infinity حتى ما يكتمل التحميل: مايمنعش الاسترجاع
+      if(start>0 && (!isFinite(d) || d<=0 || start < d-5)) a.currentTime=start;
     }catch(e){ console.warn('restore position failed', e); }
   });
   const myi=i;
