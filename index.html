@@ -253,14 +253,14 @@ html[data-theme="dark"] .dlbtn.fail{background:#3b1d1d;border-color:#7f1d1d;colo
       <button class="cbtn" id="prevBtn" aria-label="السابق">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14l-11-7z"/></svg>
       </button>
-      <button class="cbtn" id="back10" aria-label="تأخير ١٠ ثوان">
+      <button class="cbtn" id="back10" aria-label="تأخير 10 ثوانٍ">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9l5 4"/><path d="M6 9h7a5 5 0 1 1 0 10h-3"/></svg>
       </button>
       <button class="cbtn main" id="playBtn" aria-label="تشغيل">
         <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
         <svg id="pauseIcon" style="display:none" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
       </button>
-      <button class="cbtn" id="fwd10" aria-label="تقديم ١٠ ثوان">
+      <button class="cbtn" id="fwd10" aria-label="تقديم 10 ثوانٍ">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m13 5 5 4-5 4"/><path d="M18 9h-7a5 5 0 1 0 0 10h3"/></svg>
       </button>
       <button class="cbtn" id="nextBtn" aria-label="التالي">
@@ -394,10 +394,16 @@ function render(){
   if(q && shown>0){ qc.textContent=plural(shown); qc.hidden=false; }
   else { qc.hidden=true; qc.textContent=''; }
 }
+function nItems(n){
+  if(n===1) return 'حلقة واحدة';
+  if(n===2) return 'حلقتان';
+  if(n>=3 && n<=10) return n+' حلقات';
+  return n+' حلقة';
+}
 function plural(n){
   if(n===1) return 'نتيجة واحدة';
   if(n===2) return 'نتيجتان';
-  if(n>=3 && n<=10) return n+' نتايج';
+  if(n>=3 && n<=10) return n+' نتائج';
   return n+' نتيجة';
 }
 const qEl=$('#q');
@@ -691,7 +697,7 @@ async function download(it){
 async function downloadSection(si){
   const sec=LIB.sections[si]; if(!sec) return;
   const todo=flat.filter(x=>x.sectionKey===sec.name && x.file && !x.pending && !dlIndex.has(x.id));
-  if(!todo.length){ toast('القسم ده متحمّل بالكامل'); return; }
+  if(!todo.length){ toast('القسم ده محمَّل بالكامل'); return; }
   quotaHit=false; bulk={done:0,total:todo.length};
   bar(true,'جاري التحميل — 0 من '+bulk.total);
   for(const it of todo){
@@ -742,7 +748,7 @@ function buildSheet(){
   w.addEventListener('click',ev=>{ if(ev.target===w) w.hidden=true; });
   w.querySelector('#dlClose').onclick=()=>{ w.hidden=true; };
   w.querySelector('#dlAllDel').onclick=async()=>{
-    if(!confirm('تحذف كل الحلقات المت حمّلة من الجهاز؟')) return;
+    if(!confirm('تحذف كل الحلقات المحمَّلة من الجهاز؟')) return;
     await dlClear(); dlIndex=new Set(); paintAllDl(); openSheet();
   };
   w.querySelector('#dlList').addEventListener('click',async ev=>{
@@ -759,19 +765,19 @@ async function openSheet(){
   const sp=await freeSpace();
   const meta=$('#dlMeta');
   meta.innerHTML=''
-    + '<div>عدد الحلقات المتحمّلة: <b>'+rows.length+'</b></div>'
+    + '<div>عدد الحلقات المحمَّلة: <b>'+rows.length+'</b></div>'
     + '<div>الحجم الكلي: <b>'+fmtBytes(total)+'</b></div>'
-    + (sp?('<div>مساحة تقديرية فاضية على الجهاز: <b>'+fmtBytes(sp.free)+'</b></div>'):'')
-    + '<div style="margin-top:6px">التحميلات محفوظة على الجهاز ده بس — مش بتتزامن بين الأجهزة، وبتبقى متاحة بدون نت.</div>';
+    + (sp?('<div>المساحة المتاحة على الجهاز: <b>'+fmtBytes(sp.free)+'</b></div>'):'')
+    + '<div style="margin-top:6px">التحميلات محفوظة على الجهاز ده بس — مش بتتزامن بين الأجهزة، ومتاحة بدون نت.</div>';
   const list=$('#dlList');
-  if(!rows.length){ list.innerHTML='<div class="dlg">مفيش حلقات متحمّلة لحد دلوقتي.</div>'; w.hidden=false; return; }
+  if(!rows.length){ list.innerHTML='<div class="dlg">مفيش حلقات محمَّلة لحد دلوقتي.</div>'; w.hidden=false; return; }
   const bySec={};
   rows.forEach(r=>{ (bySec[r.section]=bySec[r.section]||[]).push(r); });
   let html='';
   Object.keys(bySec).forEach(sec=>{
     const rs=bySec[sec];
     const st=rs.reduce((s,r)=>s+(r.size||0),0);
-    html+='<div class="dlg">'+sec+' — '+rs.length+' حلقة · '+fmtBytes(st)+'</div>';
+    html+='<div class="dlg">'+sec+' — '+nItems(rs.length)+' · '+fmtBytes(st)+'</div>';
     rs.forEach(r=>{
       html+='<div class="dlrow"><span class="t">'+String(r.n)+'. '+r.title+'</span>'
         + '<span class="sz">'+fmtBytes(r.size)+'</span>'
