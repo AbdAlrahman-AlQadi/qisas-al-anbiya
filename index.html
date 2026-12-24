@@ -279,6 +279,7 @@ const STORE_KEY='qisas-sb-pos-v1';
 const LAST_KEY='qisas-sb-last-v1';
 let LIB=null, flat=[], cur=-1, curDur=0, speeds=[0.75,1,1.25,1.5,1.75,2], speedIdx=1;
 try{ const sv=parseFloat(localStorage.getItem('qisas-sb-speed')); const si=speeds.indexOf(sv); if(si>=0) speedIdx=si; }catch(e){}
+try{ document.querySelector('#speedBtn .speedtag').textContent='×'+speeds[speedIdx]; }catch(e){}
 function adur(){ const a=$('#audio'); return (isFinite(a.duration)&&a.duration>0)?a.duration:(curDur||0); }
 let positions = JSON.parse(localStorage.getItem(STORE_KEY)||'{}');
 
