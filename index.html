@@ -278,6 +278,7 @@ const $ = (s)=>document.querySelector(s);
 const STORE_KEY='qisas-sb-pos-v1';
 const LAST_KEY='qisas-sb-last-v1';
 let LIB=null, flat=[], cur=-1, curDur=0, speeds=[0.75,1,1.25,1.5,1.75,2], speedIdx=1;
+let pendingSeek=null;   // الموضع المحفوظ اللي لسه بيتطبّق: نعرضه فورًا بدل ما نعدي على 0:00
 try{ const sv=parseFloat(localStorage.getItem('qisas-sb-speed')); const si=speeds.indexOf(sv); if(si>=0) speedIdx=si; }catch(e){}
 try{ document.querySelector('#speedBtn .speedtag').textContent='×'+speeds[speedIdx]; }catch(e){}
 function adur(){ const a=$('#audio'); return (isFinite(a.duration)&&a.duration>0)?a.duration:(curDur||0); }
@@ -425,14 +426,17 @@ function playIdx(i){
   const it=flat[i];
   curDur=it.dur||0;
   const a=$('#audio');
+  const start=positions[it.id]||0;
   $('#tDur').textContent=fmt(curDur);
-  $('#tCur').textContent='0:00';
-  $('#seek').value=0;
+  // عرض الموضع المحفوظ من أول لحظة (بدون المرور على 0:00)
+  $('#tCur').textContent = start>0 ? fmt(start) : '0:00';
+  $('#seek').value = (start>0 && curDur) ? Math.min(1000,Math.round(start/curDur*1000)) : 0;
+  pendingSeek = start>0 ? start : null;
+  if(start>0) setTimeout(()=>{ pendingSeek=null; }, 5000);
   a.playbackRate=speeds[speedIdx];
   baseVol=(it.vol!=null?it.vol:1);
   if(!fading) a.volume=baseVol;
   setMediaSession(it);
-  const start=positions[it.id]||0;
   a.addEventListener('loadedmetadata', function once(){
     a.removeEventListener('loadedmetadata', once);
     try{
@@ -456,12 +460,17 @@ function playIdx(i){
 $('#audio').addEventListener('timeupdate',()=>{
   const a=$('#audio');
   const d=adur();
+  if(pendingSeek!=null){
+    if(a.currentTime < pendingSeek-0.5) return;   // لسه ما وصلش للموضع المحفوظ: ما نعرضش وقت أقل
+    pendingSeek=null;
+  }
   if(!d) return;
   $('#tCur').textContent=fmt(a.currentTime);
   $('#tDur').textContent=fmt(d);
   $('#seek').value=Math.min(1000,Math.round((a.currentTime/d)*1000));
   if(Math.floor(a.currentTime)%5===0) savePos();
 });
+$('#audio').addEventListener('seeked',()=>{ pendingSeek=null; });
 $('#audio').addEventListener('play',()=>{ $('#playIcon').style.display='none'; $('#pauseIcon').style.display=''; });
 $('#audio').addEventListener('pause',()=>{ $('#playIcon').style.display=''; $('#pauseIcon').style.display='none'; savePos(); });
 $('#audio').addEventListener('ended',()=>{
