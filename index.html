@@ -579,30 +579,57 @@ function toast(msg){
 function toastNext(i){ toast('الحلقة التالية: '+flat[i].n+'. '+flat[i].title); }
 
 const DB_NAME='qisas-dl', DB_VER=1, STORE='files', META='meta', SCHEMA=1;
-let db=null, dlIndex=new Set(), dlProgress={}, dlFail={}, dlErr={}, curObjURL=null, bulk=null, quotaHit=false;
-function idb(){
-  return new Promise((res,rej)=>{
-    if(db) return res(db);
+let db=null, dbPromise=null, idbReopens=0, dlIndex=new Set(), dlProgress={}, dlFail={}, dlErr={}, curObjURL=null, bulk=null, quotaHit=false;
+function dropDb(){
+  try{ if(db) db.close(); }catch(e){}
+  db=null; dbPromise=null;
+}
+function openDb(){
+  if(db) return Promise.resolve(db);
+  if(dbPromise) return dbPromise;                       // اتصال واحد مضمون: نفس الوعد للجميع
+  dbPromise=new Promise((res,rej)=>{
     let r;
-    try{ r=indexedDB.open(DB_NAME,DB_VER); }catch(e){ return rej(e); }
+    try{ r=indexedDB.open(DB_NAME); }catch(e){ dbPromise=null; return rej(e); }  // من غير رقم نسخة: يفتح النسخة الحالية أياً كانت
     r.onupgradeneeded=()=>{
       const d=r.result;
       if(!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE,{keyPath:'id'});
       if(!d.objectStoreNames.contains(META)) d.createObjectStore(META,{keyPath:'k'});
     };
-    r.onsuccess=()=>{ db=r.result; res(db); };
-    r.onerror=()=>rej(r.error);
+    r.onsuccess=()=>{
+      const d=r.result;
+      db=d; idbReopens++;
+      d.onversionchange=()=>{ try{ d.close(); }catch(e){} db=null; dbPromise=null; };
+      d.onclose=()=>{ db=null; dbPromise=null; };
+      res(d);
+    };
+    r.onerror=()=>{ dbPromise=null; rej(r.error); };
+    r.onblocked=()=>{};
   });
+  return dbPromise;
 }
-function tx(store,mode,fn){
+function idb(){ return db ? Promise.resolve(db) : openDb(); }
+function txOnce(store,mode,fn){
   return idb().then(d=>new Promise((res,rej)=>{
-    const t=d.transaction(store,mode); let out;
+    let t;
+    try{ t=d.transaction(store,mode); }catch(e){ return rej(e); }
+    let out;
     const q=fn(t.objectStore(store));
     if(q) q.onsuccess=()=>{ out=q.result; };
     t.oncomplete=()=>res(out);
     t.onerror=()=>rej(t.error);
     t.onabort=()=>rej(t.error||new Error('abort'));
   }));
+}
+const IDB_DEAD=['InvalidStateError','TransactionInactiveError'];
+function tx(store,mode,fn){
+  return txOnce(store,mode,fn).catch(e=>{
+    if(e && IDB_DEAD.indexOf(e.name)>=0){       // الاتصال كان مقفول: نعيد الفتح ونكرر مرة واحدة على اتصال جديد
+      console.warn('idb reconnect after', e.name);
+      dropDb();
+      return txOnce(store,mode,fn);
+    }
+    throw e;
+  });
 }
 let idbLock=Promise.resolve();
 function ser(fn){ const p=idbLock.then(fn,fn); idbLock=p.then(()=>{},()=>{}); return p; }
@@ -624,6 +651,7 @@ async function initDownloads(){
 }
 function idbReason(e){
   const n=(e&&e.name)||'';
+  if(n==='InvalidStateError'||n==='TransactionInactiveError') return 'القاعدة كانت مقفولة ('+n+')';
   if(n==='QuotaExceededError') return 'المساحة خلصت (QuotaExceededError)';
   if(n==='AbortError') return 'التخزين اتقفل قبل ما يخلص (AbortError)';
   if(n==='DataCloneError') return 'الملف مش قابل للحفظ (DataCloneError)';
