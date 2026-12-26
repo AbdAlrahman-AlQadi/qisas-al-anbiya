@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.pages.qisas_al_anbiya",
+      "sha256_cert_fingerprints": [
+        "B5:05:29:73:6D:56:D8:F0:57:31:43:16:2D:5F:16:43:78:6B:A0:D9:71:CB:64:81:28:E3:19:71:DF:C5:E4:C2"
+      ]
+    }
+  }
+]
